@@ -1,14 +1,19 @@
 // Sidebar Toggle
 
-function sideBar(){
-    let nav = document.querySelector('.sidebar');
-    
-    let burger = document.querySelector('.burger');
-    let content = document.querySelector('.content');
+function sideBar() {
+    const nav = document.querySelector('.sidebar');
+    const burger = document.querySelector('.burger');
+    const content = document.querySelector('.content');
 
-    nav.classList.toggle('active');
-    burger.classList.toggle('active')
-    content.classList.toggle('active');
-    content.classList.toggle('shrink');
+    if (!nav || !burger || !content) {
+        return;
+    }
 
+    const isActive = nav.classList.toggle('active');
+
+    burger.classList.toggle('active', isActive);
+    content.classList.toggle('active', isActive);
+    content.classList.toggle('shrink', isActive);
+
+    burger.setAttribute('aria-expanded', String(isActive));
 }

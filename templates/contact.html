@@ -1,49 +1,331 @@
+
 {% extends 'base.html' %}
 {% load static %}
-{% block title %} Home {% endblock title %}
-{% block css %}
 
+{% block title %}Contact Us{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
 {% endblock css %}
+
 {% block body %}
 
-<!-- Contact Form -->
+<div class="gs-info-page">
 
-<div class="container-fluid contact d-flex align-items-center">
-    <div class="container my-3 contact-form">
-        
-        <h3>Contact GharSewa Admin</h3>
+    <!-- ================= PAGE HEADER ================= -->
 
-        <form action="#" method="post">
-            {% csrf_token %}
-            <div class="form-group mb-2">
-                <label for="name">Name</label>
-                <input type="text" class="form-control w-75" id="name" name="name" placeholder="Enter Name: "
-                    aria-describedby="name">
+    <section class="gs-info-hero gs-contact-hero">
+        <div class="container">
+
+            <nav class="gs-info-breadcrumb" aria-label="Breadcrumb">
+
+                <a href="/">Home</a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span>Contact Us</span>
+
+            </nav>
+
+            <span class="gs-info-label">
+                <i class="bi bi-chat-dots"></i>
+                GET IN TOUCH
+            </span>
+
+            <h1>How can we help you?</h1>
+
+            <p>
+                Have a question, suggestion or issue?
+                We'd like to hear from you.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ================= CONTACT CONTENT ================= -->
+
+    <section class="gs-info-section gs-info-light">
+        <div class="container">
+
+            <div class="row g-4 align-items-start">
+
+                <!-- Contact Information -->
+
+                <div class="col-lg-5">
+
+                    <aside class="gs-contact-details">
+
+                        <span class="gs-info-label">
+                            CONTACT INFORMATION
+                        </span>
+
+                        <h2>Let's connect.</h2>
+
+                        <p class="gs-contact-intro">
+                            Reach out to the GharSewa team for
+                            questions about our platform and services.
+                        </p>
+
+
+                        <!-- Location -->
+
+                        <div class="gs-contact-item">
+
+                            <div class="gs-contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Our Location</h3>
+
+                                <p>Koteshwor-35, Kathmandu, Nepal</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="gs-contact-item">
+
+                            <div class="gs-contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Email Us</h3>
+
+                                <a href="mailto:gharsewa34@gmail.com">
+                                    gharsewa34@gmail.com
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Phone -->
+
+                        <div class="gs-contact-item">
+
+                            <div class="gs-contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Call Us</h3>
+
+                                <a href="tel:01234567">
+                                    01 - 234 567
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="gs-contact-note">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <p>
+                                Looking for a specific home service?
+                                Browse our service catalog to find
+                                available professionals.
+                            </p>
+
+                        </div>
+
+                        <a href="/services"
+                           class="gs-info-btn-outline">
+
+                            Browse Services
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </aside>
+
+                </div>
+
+
+                <!-- Contact Form -->
+
+                <div class="col-lg-7">
+
+                    <div class="gs-contact-form-card">
+
+                        <div class="gs-contact-form-heading">
+
+                            <div class="gs-info-icon">
+                                <i class="bi bi-send"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Send us a message</h2>
+
+                                <p>
+                                    Fill out the form below to
+                                    contact the GharSewa team.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <form action="#" method="post">
+
+                            {% csrf_token %}
+
+                            <div class="row g-4">
+
+
+                                <!-- Name -->
+
+                                <div class="col-md-6">
+
+                                    <label for="name"
+                                           class="gs-contact-label">
+
+                                        Full Name
+
+                                    </label>
+
+                                    <div class="gs-contact-input">
+
+                                        <i class="bi bi-person"></i>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="name"
+                                               name="name"
+                                               placeholder="Enter your name"
+                                               autocomplete="name">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Email -->
+
+                                <div class="col-md-6">
+
+                                    <label for="email"
+                                           class="gs-contact-label">
+
+                                        Email Address
+
+                                    </label>
+
+                                    <div class="gs-contact-input">
+
+                                        <i class="bi bi-envelope"></i>
+
+                                        <input type="email"
+                                               class="form-control"
+                                               id="email"
+                                               name="email"
+                                               placeholder="Enter your email"
+                                               autocomplete="email">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Phone -->
+
+                                <div class="col-12">
+
+                                    <label for="phone"
+                                           class="gs-contact-label">
+
+                                        Phone Number
+
+                                    </label>
+
+                                    <div class="gs-contact-input">
+
+                                        <i class="bi bi-telephone"></i>
+
+                                        <input type="tel"
+                                               class="form-control"
+                                               id="phone"
+                                               name="phone"
+                                               placeholder="Enter your phone number"
+                                               autocomplete="tel">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Message -->
+
+                                <div class="col-12">
+
+                                    <label for="content"
+                                           class="gs-contact-label">
+
+                                        Your Message
+
+                                    </label>
+
+                                    <textarea class="form-control gs-contact-textarea"
+                                              name="content"
+                                              id="content"
+                                              rows="6"
+                                              placeholder="Tell us how we can help you..."></textarea>
+
+                                    <small class="gs-contact-help">
+
+                                        Please include relevant details
+                                        about your question or issue.
+
+                                    </small>
+
+                                </div>
+
+
+                                <!-- Submit Button -->
+
+                                <div class="col-12">
+
+                                    <button type="submit"
+                                            class="gs-info-btn gs-contact-submit">
+
+                                        <i class="bi bi-send"></i>
+
+                                        Send Message
+
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="form-group mb-2">
-                <label for="email">Email address</label>
-                <input type="email" class="form-control w-75" id="email" name="email" placeholder="Enter Email address:"
-                    aria-describedby="emailHelp">
+        </div>
+    </section>
 
-            </div>
-
-            <div class="form-group mb-2">
-                <label for="phone">Phone Number</label>
-                <input type="tel" class="form-control w-75" id="phone" name="phone" placeholder="Enter Phone Number: ">
-            </div>
-
-            <div class="form-group">
-                <label for="content">Describe your issue :</label>
-                <textarea class="form-control w-75" name="content" id="content" placeholder="Enter your message:"
-                    cols="30" rows="5"></textarea>
-            </div>
-
-
-            <button type="submit" class="btn btn-primary my-3">Submit</button>
-        </form>
-    </div>
 </div>
-
 
 {% endblock body %}

@@ -1,0 +1,846 @@
+
+/* =========================================
+   GharSewa 2.0
+   About, Contact and Error Pages
+========================================= */
+
+.gs-info-page {
+    --gs-primary: #0f766e;
+    --gs-primary-dark: #115e59;
+    --gs-primary-light: #f0fdfa;
+    --gs-heading: #0f172a;
+    --gs-text: #475569;
+    --gs-muted: #64748b;
+    --gs-background: #f8fafc;
+    --gs-white: #ffffff;
+    --gs-border: #e2e8f0;
+    --gs-radius: 16px;
+    --gs-transition: 0.25s ease;
+
+    background: var(--gs-white);
+    color: var(--gs-text);
+}
+
+
+/* =========================================
+   Shared Page Components
+========================================= */
+
+.gs-info-page .gs-info-section {
+    padding: 80px 0;
+}
+
+.gs-info-page .gs-info-light {
+    background: var(--gs-background);
+}
+
+.gs-info-page .gs-info-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gs-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.gs-info-page .gs-info-heading {
+    color: var(--gs-heading);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.gs-info-page .gs-info-description {
+    color: var(--gs-text);
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 18px;
+}
+
+.gs-info-page .gs-info-centered {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.gs-info-page .gs-info-centered p {
+    color: var(--gs-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.gs-info-page .gs-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    border-radius: 14px;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   Buttons
+========================================= */
+
+.gs-info-page .gs-info-btn,
+.gs-info-page .gs-info-btn-outline,
+.gs-info-page .gs-info-btn-white,
+.gs-info-page .gs-info-btn-transparent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--gs-transition);
+}
+
+.gs-info-page .gs-info-btn {
+    background: var(--gs-primary);
+    color: var(--gs-white);
+}
+
+.gs-info-page .gs-info-btn:hover {
+    background: var(--gs-primary-dark);
+    color: var(--gs-white);
+    transform: translateY(-2px);
+}
+
+.gs-info-page .gs-info-btn-outline {
+    background: var(--gs-white);
+    color: var(--gs-heading);
+    border-color: var(--gs-border);
+}
+
+.gs-info-page .gs-info-btn-outline:hover {
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    border-color: var(--gs-primary);
+}
+
+.gs-info-page .gs-info-btn-white {
+    background: var(--gs-white);
+    color: var(--gs-primary-dark);
+}
+
+.gs-info-page .gs-info-btn-white:hover {
+    background: #ccfbf1;
+    color: var(--gs-primary-dark);
+}
+
+.gs-info-page .gs-info-btn-transparent {
+    background: transparent;
+    color: var(--gs-white);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.gs-info-page .gs-info-btn-transparent:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--gs-white);
+}
+
+.gs-info-page a:focus-visible,
+.gs-info-page button:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   Page Hero
+========================================= */
+
+.gs-info-page .gs-info-hero {
+    padding: 35px 0 75px;
+    background: linear-gradient(
+        120deg,
+        #f0fdfa 0%,
+        #ffffff 100%
+    );
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-info-page .gs-info-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: var(--gs-muted);
+    font-size: 13px;
+}
+
+.gs-info-page .gs-info-breadcrumb a {
+    color: var(--gs-muted);
+    text-decoration: none;
+}
+
+.gs-info-page .gs-info-breadcrumb a:hover {
+    color: var(--gs-primary);
+}
+
+.gs-info-page .gs-info-breadcrumb i {
+    font-size: 10px;
+}
+
+.gs-info-page .gs-info-breadcrumb span {
+    color: var(--gs-primary);
+    font-weight: 600;
+}
+
+.gs-info-page .gs-info-hero-content {
+    max-width: 800px;
+}
+
+.gs-info-page .gs-info-hero h1 {
+    color: var(--gs-heading);
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.gs-info-page .gs-info-hero h1 span {
+    color: var(--gs-primary);
+}
+
+.gs-info-page .gs-info-hero p {
+    max-width: 650px;
+    color: var(--gs-text);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   About Us - Story
+========================================= */
+
+.gs-info-page .gs-story-image {
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--gs-primary-light);
+}
+
+.gs-info-page .gs-story-image img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.gs-info-page .gs-info-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.gs-info-page .gs-info-checklist span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gs-heading);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.gs-info-page .gs-info-checklist i {
+    color: var(--gs-primary);
+    font-size: 18px;
+}
+
+
+/* =========================================
+   Mission, Vision and Values
+========================================= */
+
+.gs-info-page .gs-purpose-card,
+.gs-info-page .gs-value-card {
+    height: 100%;
+    padding: 32px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    transition: var(--gs-transition);
+}
+
+.gs-info-page .gs-purpose-card:hover,
+.gs-info-page .gs-value-card:hover {
+    border-color: #99d5ce;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.gs-info-page .gs-purpose-card h3,
+.gs-info-page .gs-value-card h3 {
+    color: var(--gs-heading);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.gs-info-page .gs-purpose-card p,
+.gs-info-page .gs-value-card p {
+    color: var(--gs-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Team Members
+========================================= */
+
+.gs-info-page .gs-team-card {
+    height: 100%;
+    padding: 35px 24px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--gs-transition);
+}
+
+.gs-info-page .gs-team-card:hover {
+    transform: translateY(-5px);
+    border-color: #99d5ce;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+.gs-info-page .gs-team-image {
+    width: 150px;
+    height: 150px;
+    padding: 5px;
+    margin: 0 auto 24px;
+    border: 2px solid #99d5ce;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--gs-primary-light);
+}
+
+.gs-info-page .gs-team-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+.gs-info-page .gs-team-body h3 {
+    color: var(--gs-heading);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.gs-info-page .gs-team-role {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   About Call To Action
+========================================= */
+
+.gs-info-page .gs-info-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 45px;
+    background: linear-gradient(
+        120deg,
+        #0f766e,
+        #134e4a
+    );
+    border-radius: 24px;
+}
+
+.gs-info-page .gs-info-cta h2 {
+    color: var(--gs-white);
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.gs-info-page .gs-info-cta p {
+    color: #ccfbf1;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.gs-info-page .gs-info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* =========================================
+   Contact Page Header
+========================================= */
+
+.gs-info-page .gs-contact-hero {
+    padding-bottom: 45px;
+}
+
+.gs-info-page .gs-contact-hero h1 {
+    font-size: clamp(34px, 5vw, 52px);
+}
+
+.gs-info-page .gs-contact-hero p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Contact Information
+========================================= */
+
+.gs-info-page .gs-contact-details,
+.gs-info-page .gs-contact-form-card {
+    padding: 32px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+}
+
+.gs-info-page .gs-contact-details h2 {
+    color: var(--gs-heading);
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    margin-bottom: 16px;
+}
+
+.gs-info-page .gs-contact-intro {
+    color: var(--gs-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.gs-info-page .gs-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.gs-info-page .gs-contact-item > div:last-child {
+    min-width: 0;
+}
+
+.gs-info-page .gs-contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    font-size: 22px;
+}
+
+.gs-info-page .gs-contact-item h3 {
+    color: var(--gs-heading);
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 6px;
+}
+
+.gs-info-page .gs-contact-item p,
+.gs-info-page .gs-contact-item a {
+    color: var(--gs-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+.gs-info-page .gs-contact-item a:hover {
+    color: var(--gs-primary);
+}
+
+.gs-info-page .gs-contact-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    margin: 30px 0 20px;
+    background: var(--gs-primary-light);
+    border-radius: 12px;
+}
+
+.gs-info-page .gs-contact-note i {
+    color: var(--gs-primary);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.gs-info-page .gs-contact-note p {
+    color: var(--gs-text);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Contact Form
+========================================= */
+
+.gs-info-page .gs-contact-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-info-page .gs-contact-form-heading .gs-info-icon {
+    margin-bottom: 0;
+}
+
+.gs-info-page .gs-contact-form-heading h2 {
+    color: var(--gs-heading);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.gs-info-page .gs-contact-form-heading p {
+    color: var(--gs-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.gs-info-page .gs-contact-label {
+    display: block;
+    color: var(--gs-heading);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.gs-info-page .gs-contact-input {
+    position: relative;
+}
+
+.gs-info-page .gs-contact-input > i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--gs-muted);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.gs-info-page .gs-contact-input .form-control {
+    min-height: 50px;
+    padding: 12px 14px 12px 43px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 9px;
+    color: var(--gs-heading);
+    font-size: 14px;
+}
+
+.gs-info-page .gs-contact-textarea {
+    min-height: 150px;
+    padding: 15px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 9px;
+    color: var(--gs-heading);
+    font-size: 14px;
+    resize: vertical;
+}
+
+.gs-info-page .gs-contact-input .form-control:focus,
+.gs-info-page .gs-contact-textarea:focus {
+    border-color: var(--gs-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.gs-info-page .gs-contact-help {
+    display: block;
+    color: var(--gs-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+.gs-info-page .gs-contact-submit {
+    min-width: 190px;
+}
+
+
+/* =========================================
+   Error Page
+========================================= */
+
+.gs-info-page .gs-error-page {
+    display: flex;
+    align-items: center;
+    min-height: 70vh;
+    padding: 65px 0;
+    background: linear-gradient(
+        135deg,
+        #f0fdfa,
+        #f8fafc
+    );
+}
+
+.gs-info-page .gs-error-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 50px 35px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.05);
+}
+
+.gs-info-page .gs-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    font-size: 42px;
+}
+
+.gs-info-page .gs-error-code {
+    display: inline-block;
+    color: var(--gs-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.gs-info-page .gs-error-number {
+    color: var(--gs-primary);
+    font-size: clamp(75px, 12vw, 120px);
+    font-weight: 800;
+    letter-spacing: -5px;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.gs-info-page .gs-error-card h1 {
+    color: var(--gs-heading);
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+.gs-info-page .gs-error-description {
+    color: var(--gs-text);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.gs-info-page .gs-error-secondary {
+    max-width: 480px;
+    margin: 0 auto 30px;
+    color: var(--gs-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.gs-info-page .gs-error-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gs-info-page .gs-error-help {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 25px;
+    margin-top: 30px;
+    border-top: 1px solid var(--gs-border);
+    color: var(--gs-muted);
+    font-size: 13px;
+}
+
+.gs-info-page .gs-error-help a {
+    color: var(--gs-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gs-info-page .gs-error-help a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .gs-info-page .gs-info-section {
+        padding: 60px 0;
+    }
+
+    .gs-info-page .gs-story-image img {
+        height: 350px;
+    }
+
+    .gs-info-page .gs-info-hero {
+        padding-bottom: 55px;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .gs-info-page .gs-info-section {
+        padding: 45px 0;
+    }
+
+    .gs-info-page .gs-info-hero {
+        padding: 24px 0 40px;
+    }
+
+    .gs-info-page .gs-info-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .gs-info-page .gs-info-hero p {
+        font-size: 15px;
+    }
+
+    .gs-info-page .gs-info-breadcrumb {
+        margin-bottom: 25px;
+    }
+
+    .gs-info-page .gs-info-centered {
+        margin-bottom: 30px;
+    }
+
+    .gs-info-page .gs-story-image img {
+        height: 280px;
+    }
+
+    .gs-info-page .gs-purpose-card,
+    .gs-info-page .gs-value-card,
+    .gs-info-page .gs-contact-details,
+    .gs-info-page .gs-contact-form-card {
+        padding: 24px;
+    }
+
+    .gs-info-page .gs-team-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .gs-info-page .gs-info-cta {
+        padding: 30px 24px;
+        border-radius: 18px;
+    }
+
+    .gs-info-page .gs-error-page {
+        padding: 40px 0;
+    }
+
+    .gs-info-page .gs-error-card {
+        padding: 35px 22px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gs-info-page .gs-info-actions,
+    .gs-info-page .gs-error-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .gs-info-page .gs-info-actions a,
+    .gs-info-page .gs-error-actions a,
+    .gs-info-page .gs-error-actions button {
+        width: 100%;
+    }
+
+    .gs-info-page .gs-contact-submit {
+        width: 100%;
+    }
+
+    .gs-info-page .gs-contact-form-heading {
+        align-items: flex-start;
+    }
+
+    .gs-info-page .gs-contact-form-heading h2 {
+        font-size: 20px;
+    }
+
+    .gs-info-page .gs-contact-details,
+    .gs-info-page .gs-contact-form-card {
+        padding: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-info-page *,
+    .gs-info-page *::before,
+    .gs-info-page *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

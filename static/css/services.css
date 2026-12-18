@@ -1,0 +1,996 @@
+
+/* =========================================
+   GharSewa 2.0
+   Services, Providers and Booking
+========================================= */
+
+.gs-services-page {
+    --gs-primary: #0f766e;
+    --gs-primary-dark: #115e59;
+    --gs-primary-light: #f0fdfa;
+    --gs-heading: #0f172a;
+    --gs-text: #475569;
+    --gs-muted: #64748b;
+    --gs-background: #f8fafc;
+    --gs-white: #ffffff;
+    --gs-border: #e2e8f0;
+    --gs-radius: 16px;
+    --gs-transition: 0.25s ease;
+
+    background: var(--gs-background);
+}
+
+
+/* =========================================
+   Page Header
+========================================= */
+
+.gs-page-hero {
+    padding: 38px 0 64px;
+    background: linear-gradient(
+        120deg,
+        #f0fdfa,
+        #ffffff
+    );
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+    font-size: 13px;
+    color: var(--gs-muted);
+}
+
+.gs-breadcrumb a {
+    color: var(--gs-muted);
+    text-decoration: none;
+}
+
+.gs-breadcrumb a:hover {
+    color: var(--gs-primary);
+}
+
+.gs-breadcrumb i {
+    font-size: 10px;
+}
+
+.gs-breadcrumb span {
+    color: var(--gs-primary);
+    font-weight: 600;
+}
+
+.gs-page-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gs-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.gs-page-hero h1 {
+    color: var(--gs-heading);
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.gs-page-hero p {
+    color: var(--gs-text);
+    max-width: 650px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.gs-page-section {
+    padding: 64px 0;
+}
+
+
+/* =========================================
+   Buttons
+========================================= */
+
+.gs-action-btn,
+.gs-action-outline,
+.gs-action-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--gs-transition);
+}
+
+.gs-action-btn {
+    background: var(--gs-primary);
+    color: var(--gs-white);
+}
+
+.gs-action-btn:hover {
+    background: var(--gs-primary-dark);
+    color: var(--gs-white);
+}
+
+.gs-action-outline {
+    background: var(--gs-white);
+    border-color: var(--gs-border);
+    color: var(--gs-text);
+}
+
+.gs-action-outline:hover {
+    border-color: var(--gs-primary);
+    color: var(--gs-primary);
+    background: var(--gs-primary-light);
+}
+
+.gs-action-white {
+    background: var(--gs-white);
+    color: var(--gs-primary-dark);
+}
+
+.gs-action-white:hover {
+    background: #ccfbf1;
+    color: var(--gs-primary-dark);
+}
+
+.gs-services-page a:focus-visible,
+.gs-services-page button:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   Catalog Search
+========================================= */
+
+.gs-catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 650px;
+    padding: 7px;
+    border: 1px solid var(--gs-border);
+    border-radius: 12px;
+    background: var(--gs-white);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+}
+
+.gs-catalog-search > i {
+    color: var(--gs-muted);
+    font-size: 18px;
+    margin-left: 12px;
+}
+
+.gs-catalog-search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--gs-heading);
+    font-size: 14px;
+}
+
+.gs-catalog-search:focus-within {
+    border-color: var(--gs-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+
+/* =========================================
+   Catalog Heading
+========================================= */
+
+.gs-catalog-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.gs-catalog-heading h2 {
+    color: var(--gs-heading);
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.gs-catalog-heading p {
+    color: var(--gs-muted);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.gs-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    background: var(--gs-white);
+    color: var(--gs-text);
+    border: 1px solid var(--gs-border);
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Service Catalog Cards
+========================================= */
+
+.gs-catalog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    overflow: hidden;
+    transition: var(--gs-transition);
+}
+
+.gs-catalog-card:hover {
+    transform: translateY(-5px);
+    border-color: #99d5ce;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+.gs-catalog-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    padding: 24px;
+    background: var(--gs-primary-light);
+    overflow: hidden;
+}
+
+.gs-catalog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.gs-catalog-card:hover .gs-catalog-image img {
+    transform: scale(1.05);
+}
+
+.gs-catalog-image > i {
+    font-size: 56px;
+    color: var(--gs-primary);
+}
+
+.gs-catalog-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+}
+
+.gs-catalog-body h3 {
+    color: var(--gs-heading);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.gs-catalog-body p {
+    color: var(--gs-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.gs-catalog-body .gs-action-btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+
+/* =========================================
+   Empty State
+========================================= */
+
+.gs-page-empty {
+    padding: 55px 20px;
+    background: var(--gs-white);
+    border: 1px dashed var(--gs-border);
+    border-radius: var(--gs-radius);
+    text-align: center;
+}
+
+.gs-page-empty > i {
+    display: block;
+    color: var(--gs-primary);
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.gs-page-empty h3 {
+    color: var(--gs-heading);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.gs-page-empty p {
+    color: var(--gs-muted);
+    margin: 12px 0 22px;
+}
+
+
+/* =========================================
+   Service CTA
+========================================= */
+
+.gs-service-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(
+        120deg,
+        #0f766e,
+        #134e4a
+    );
+}
+
+.gs-service-cta h2 {
+    color: var(--gs-white);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.gs-service-cta p {
+    color: #ccfbf1;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Service Detail
+========================================= */
+
+.gs-detail-hero p {
+    overflow-wrap: anywhere;
+}
+
+.gs-detail-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 260px;
+    padding: 30px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 20px;
+}
+
+.gs-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gs-detail-image > i {
+    font-size: 70px;
+    color: var(--gs-primary);
+}
+
+#professionals {
+    scroll-margin-top: 100px;
+}
+
+
+/* =========================================
+   Professional Cards
+========================================= */
+
+.gs-provider-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    transition: var(--gs-transition);
+}
+
+.gs-provider-card:hover {
+    border-color: #99d5ce;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.gs-provider-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-provider-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--gs-primary-light);
+    border: 3px solid #e2f4f1;
+    border-radius: 50%;
+}
+
+.gs-provider-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gs-provider-avatar i {
+    color: var(--gs-primary);
+    font-size: 32px;
+}
+
+.gs-provider-identity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gs-provider-identity h3 {
+    color: var(--gs-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.gs-provider-identity > span {
+    display: block;
+    color: var(--gs-muted);
+    font-size: 13px;
+}
+
+.gs-provider-specialty {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Professional Information
+========================================= */
+
+.gs-provider-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 0;
+}
+
+.gs-provider-info-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.gs-provider-info-row > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background: var(--gs-background);
+    color: var(--gs-primary);
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.gs-provider-info-row > div {
+    min-width: 0;
+}
+
+.gs-provider-info-row small {
+    display: block;
+    color: var(--gs-muted);
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.gs-provider-info-row strong,
+.gs-provider-info-row a {
+    display: block;
+    color: var(--gs-heading);
+    font-size: 13px;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.gs-provider-info-row a:hover {
+    color: var(--gs-primary);
+}
+
+.gs-certificate-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: var(--gs-background);
+    border: 1px solid var(--gs-border);
+    border-radius: 8px;
+    color: var(--gs-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gs-certificate-link:hover {
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+}
+
+.gs-certificate-link i {
+    color: var(--gs-primary);
+}
+
+.gs-provider-footer {
+    margin-top: auto;
+}
+
+.gs-provider-footer .gs-action-btn {
+    width: 100%;
+}
+
+
+/* =========================================
+   Booking Page
+========================================= */
+
+.gs-booking-hero {
+    padding-bottom: 40px;
+}
+
+.gs-booking-hero h1 {
+    font-size: clamp(32px, 5vw, 46px);
+}
+
+.gs-booking-hero p {
+    margin-bottom: 0;
+}
+
+.gs-booking-card,
+.gs-booking-summary {
+    padding: 32px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+}
+
+.gs-booking-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 26px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-booking-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.gs-booking-card-header h2,
+.gs-booking-summary > h2 {
+    color: var(--gs-heading);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.gs-booking-card-header p {
+    color: var(--gs-muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Booking Form
+========================================= */
+
+.gs-form-label {
+    display: block;
+    color: var(--gs-heading);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.gs-form-input {
+    position: relative;
+}
+
+.gs-form-input > i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--gs-muted);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.gs-form-input .form-control {
+    min-height: 49px;
+    padding: 12px 14px 12px 43px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 9px;
+    color: var(--gs-heading);
+    font-size: 14px;
+}
+
+.gs-form-textarea {
+    padding: 14px;
+    border: 1px solid var(--gs-border);
+    border-radius: 9px;
+    color: var(--gs-heading);
+    font-size: 14px;
+    resize: vertical;
+}
+
+.gs-form-input .form-control:focus,
+.gs-form-textarea:focus {
+    border-color: var(--gs-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.gs-form-help {
+    display: block;
+    color: var(--gs-muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.gs-booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.gs-booking-actions .gs-action-btn {
+    min-width: 160px;
+}
+
+
+/* =========================================
+   Booking Summary
+========================================= */
+
+.gs-booking-summary {
+    position: sticky;
+    top: 100px;
+}
+
+.gs-booking-summary > h2 {
+    margin-bottom: 24px;
+}
+
+.gs-summary-service {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: var(--gs-primary-light);
+    border-radius: 12px;
+}
+
+.gs-summary-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    padding: 8px;
+    background: var(--gs-white);
+    border-radius: 10px;
+}
+
+.gs-summary-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gs-summary-image i {
+    color: var(--gs-primary);
+    font-size: 28px;
+}
+
+.gs-summary-service > div {
+    min-width: 0;
+}
+
+.gs-summary-service small {
+    color: var(--gs-muted);
+    font-size: 12px;
+}
+
+.gs-summary-service h3 {
+    color: var(--gs-heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.gs-summary-description {
+    color: var(--gs-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.gs-booking-summary hr {
+    border-color: var(--gs-border);
+    opacity: 1;
+    margin: 24px 0;
+}
+
+.gs-summary-heading {
+    color: var(--gs-heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.gs-summary-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.gs-summary-step > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gs-summary-step p {
+    color: var(--gs-text);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 2px 0 0;
+}
+
+.gs-booking-help {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.gs-booking-help > i {
+    color: var(--gs-primary);
+    font-size: 28px;
+}
+
+.gs-booking-help strong {
+    display: block;
+    color: var(--gs-heading);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.gs-booking-help a {
+    color: var(--gs-primary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   Booking Confirmation
+========================================= */
+
+.gs-booking-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    color: #166534;
+}
+
+.gs-booking-success > i {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.gs-booking-success h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.gs-booking-success p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .gs-page-section {
+        padding: 48px 0;
+    }
+
+    .gs-booking-summary {
+        position: static;
+    }
+
+    .gs-detail-image {
+        max-width: 450px;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .gs-page-hero {
+        padding: 24px 0 40px;
+    }
+
+    .gs-page-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .gs-breadcrumb {
+        margin-bottom: 25px;
+    }
+
+    .gs-page-section {
+        padding: 40px 0;
+    }
+
+    .gs-catalog-image {
+        height: 180px;
+    }
+
+    .gs-catalog-body {
+        padding: 20px;
+    }
+
+    .gs-provider-card {
+        padding: 20px;
+    }
+
+    .gs-booking-card,
+    .gs-booking-summary {
+        padding: 22px;
+    }
+
+    .gs-service-cta {
+        padding: 28px;
+    }
+
+    .gs-service-cta h2 {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gs-catalog-search {
+        gap: 8px;
+    }
+
+    .gs-catalog-search input {
+        font-size: 12px;
+    }
+
+    .gs-catalog-search .gs-action-btn {
+        padding: 10px 14px;
+    }
+
+    .gs-provider-avatar {
+        width: 62px;
+        height: 62px;
+    }
+
+    .gs-booking-card-header {
+        align-items: flex-start;
+    }
+
+    .gs-booking-actions {
+        flex-direction: column;
+    }
+
+    .gs-booking-actions button {
+        width: 100%;
+    }
+
+    .gs-service-cta .gs-action-white {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-services-page *,
+    .gs-services-page *::before,
+    .gs-services-page *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

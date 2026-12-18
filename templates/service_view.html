@@ -1,83 +1,291 @@
 {% extends 'base.html' %}
-{% block title %} {{service.service_name}} {% endblock title %}
+{% load static %}
+
+{% block title %}{{ service.service_name }}{% endblock title %}
 
 {% block css %}
-<style>
-    .container {
-        min-height: 75vh;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
 {% endblock css %}
 
 {% block body %}
-<div class="container-fluid">
 
+<div class="gs-services-page">
 
-    <div class="container mt-5">
-        <div class="row">
-            <div class="col-md-4">
+    <!-- Service Overview -->
+    <section class="gs-page-hero gs-detail-hero">
+        <div class="container">
 
-                <div class="card">
+            <nav class="gs-breadcrumb" aria-label="Breadcrumb">
 
-                    <div class="card-header">
-                        <h3 class="text-center">{{ service.service_name }}</h3>
-                    </div>
+                <a href="/">Home</a>
 
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <img src='/media/{{service.image}}' class="card-img-top" width="233px" height="80%">
+                <i class="bi bi-chevron-right"></i>
 
-                            </div>
-                            <div class="col-md-6">
-                                <p>{{ service.service_desc }}</p>
+                <a href="/services">Services</a>
 
-                            </div>
-                        </div>
+                <i class="bi bi-chevron-right"></i>
 
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8">
-                <h3>Available Users:: (Any One will contact you)</h3>
+                <span>{{ service.service_name }}</span>
 
-                <div class="row mt-2">
+            </nav>
 
-                    {% for user in users %}
-                    <div class="col-md-6">
-                        <div class="card card-body my-2">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <img src="{{user.image.url}}" class="image-thumbnail w-75 m-auto" alt="Photos">
-                                    <p class="text-center">@{{user.user.username}}</p>
-                                </div>
-                                <div class="col-md-8">
-                                    <h3>{{user.user.first_name}} {{user.user.last_name}}</h3>
-                                    <p>Email: {{user.user.email}}</p>
-                                    <p>Address: {{user.city.city}}</p>
-                                    <p>Contact: {{user.phone}}</p>
-                                    <p>Experience: {{user.experience}} years</p>
+            <div class="row align-items-center g-5">
 
-                                    <p>
-                                        <a href="/media/service_man/certificate.png">Training Certificate</a>
-                                    </p>
+                <div class="col-lg-8">
 
+                    <span class="gs-page-label">
+                        <i class="bi bi-tools"></i>
+                        HOME SERVICES
+                    </span>
 
-                                    <a href="{% url 'booking' user.user.id %}" class="btn btn-primary mt-2">Book Now</a>
+                    <h1>{{ service.service_name }}</h1>
 
+                    <p>{{ service.service_desc }}</p>
 
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <a href="#professionals" class="gs-action-btn">
 
+                        Find a Professional
+                        <i class="bi bi-arrow-down"></i>
 
-                    {% endfor %}
+                    </a>
 
                 </div>
+
+                <div class="col-lg-4">
+
+                    <div class="gs-detail-image">
+
+                        {% if service.image %}
+
+                        <img src="{{ service.image.url }}" alt="{{ service.service_name }}">
+
+                        {% else %}
+
+                        <i class="bi bi-tools"></i>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
             </div>
+
         </div>
-    </div>
+    </section>
+
+
+    <!-- Available Service Providers -->
+    <section class="gs-page-section" id="professionals">
+
+        <div class="container">
+
+            <div class="gs-catalog-heading">
+
+                <div>
+
+                    <span class="gs-page-label">
+                        SERVICE PROVIDERS
+                    </span>
+
+                    <h2>Find your professional</h2>
+
+                    <p>
+                        Explore available professionals and
+                        choose the right one for your needs.
+                    </p>
+
+                </div>
+
+                <span class="gs-count-badge">
+                    {{ users|length }} Professionals
+                </span>
+
+            </div>
+
+            <div class="row g-4">
+
+                {% for user in users %}
+
+                <div class="col-md-6 col-xl-4">
+
+                    <article class="gs-provider-card">
+
+                        <!-- Provider Profile -->
+                        <div class="gs-provider-header">
+
+                            <div class="gs-provider-avatar">
+
+                                {% if user.image %}
+
+                                <img src="{{ user.image.url }}" alt="{{ user.user.first_name }}" loading="lazy">
+
+                                {% else %}
+
+                                <i class="bi bi-person"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="gs-provider-identity">
+
+                                <h3>
+                                    {{ user.user.first_name }}
+                                    {{ user.user.last_name }}
+                                </h3>
+
+                                <span>
+                                    @{{ user.user.username }}
+                                </span>
+
+                                <div class="gs-provider-specialty">
+                                    {{ service.service_name }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Provider Information -->
+                        <div class="gs-provider-info">
+
+                            <div class="gs-provider-info-row">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                <div>
+                                    <small>Location</small>
+                                    <strong>{{ user.city.city }}</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="gs-provider-info-row">
+
+                                <i class="bi bi-briefcase"></i>
+
+                                <div>
+                                    <small>Experience</small>
+                                    <strong>
+                                        {{ user.experience }} years
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <div class="gs-provider-info-row">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <div>
+                                    <small>Email address</small>
+
+                                    <a href="mailto:{{ user.user.email }}">
+                                        {{ user.user.email }}
+                                    </a>
+                                </div>
+
+                            </div>
+
+                            <div class="gs-provider-info-row">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <div>
+                                    <small>Contact number</small>
+
+                                    <a href="tel:{{ user.phone }}">
+                                        {{ user.phone }}
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Certificate -->
+
+                        {% if user.cert %}
+
+                        <a href="{{ user.cert.url }}" class="gs-certificate-link" target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="bi bi-file-earmark-text"></i>
+
+                            View Training Certificate
+
+                            <i class="bi bi-box-arrow-up-right ms-auto"></i>
+
+                        </a>
+
+                        {% else %}
+
+                        <div class="gs-certificate-link">
+
+                            <i class="bi bi-file-earmark"></i>
+
+                            Certificate not provided
+
+                        </div>
+
+                        {% endif %}
+
+
+
+                        <!-- Booking Button -->
+                        <div class="gs-provider-footer">
+
+                            <a href="{% url 'booking' user.user.id %}" class="gs-action-btn">
+
+                                <i class="bi bi-calendar-check"></i>
+
+                                Book Now
+
+                                <i class="bi bi-arrow-right ms-auto"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                {% empty %}
+
+                <div class="col-12">
+
+                    <div class="gs-page-empty">
+
+                        <i class="bi bi-person-x"></i>
+
+                        <h3>No professionals available</h3>
+
+                        <p>
+                            There are currently no service providers
+                            listed for this service.
+                        </p>
+
+                        <a href="/services" class="gs-action-btn">
+
+                            Browse Other Services
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
 

@@ -1,86 +1,425 @@
+
 {% extends 'base.html' %}
 {% load static %}
-{% block title %} Home {% endblock title %}
+
+{% block title %}About Us{% endblock title %}
+
 {% block css %}
-
-
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
 {% endblock css %}
+
 {% block body %}
 
-<section id="about-html" class="container-fluid">
-  <div class="container text-center about-heading">
-    <h1>Ghar Sewa</h1>
-    <p>The vision of Ghar Sewa is to serve all the customers requirement services and improve the quality of
-      people's lives through technology solutions by providing quality services at their doorsteps.</p>
-    <p>Ghar Sewa is a service based website providing house maintenance services with highest quality work from
-      experienced technicians. It provides different types of services like plumber, electrician, bathroom
-      repair, furniture repair etc. Customers can find his/her service provider in just a click and he/she
-      will be at customer’s door. With complete profiles of professionals, including their work details,
-      service information and reviews; customer can be sure of hiring the right service professional each and
-      every time at Ghar Sewa.</p>
-  </div>
-</section>
+<div class="gs-info-page">
 
-<div class="container section-ourTeam my-2">
-  <div class="row">
-    <div class="col-md-12 ourTeam-hedding text-center">
-      <h1>Our Team</h1>
-    </div>
-  </div>
-  <div class="row container">
+    <!-- ================= PAGE HEADER ================= -->
 
-    <div class="col-md-6 col-lg-3">
-      <div class="row section-success ourTeam-box text-center">
-        <div class="col-md-12 section1">
-          <img src="/static/img/about/mk.jpg">
-        </div>
-        <div class="col-md-12 section2">
-          <p>Manoj Khanal</p>
-          <p>Project Leader</p>
-        </div>
-        <div class="col-md-12 section3">
-          <i class="fa fa-facebook" aria-hidden="true"></i>
-          <i class="fa fa-twitter" aria-hidden="true"></i>
-          <i class="fa fa-instagram" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
+    <section class="gs-info-hero">
+        <div class="container">
 
-    <div class="col-md-4 col-lg-3 m-2">
-      <div class="row section-success ourTeam-box text-center">
-        <div class="col-md-12 section1">
-          <img src="/static/img/about/jp.jpg">
-        </div>
-        <div class="col-md-12 section2">
-          <p>Jayanta Poudel</p>
-          <p>Projct Assistance</p>
-        </div>
-        <div class="col-md-12 section3">
-          <i class="fa fa-facebook" aria-hidden="true"></i>
-          <i class="fa fa-twitter" aria-hidden="true"></i>
-          <i class="fa fa-instagram" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
+            <nav class="gs-info-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>About Us</span>
+            </nav>
 
-    <div class="col-md-4 col-lg-3">
-      <div class="row section-success ourTeam-box text-center">
-        <div class="col-md-12 section1">
-          <img src="/static/img/about/arjun.jpg">
-        </div>
-        <div class="col-md-12 section2">
-          <p>Arjun Shrestha</p>
-          <p>Projct Assistance</p>
-        </div>
-        <div class="col-md-12 section3">
-          <i class="fa fa-facebook" aria-hidden="true"></i>
-          <i class="fa fa-twitter" aria-hidden="true"></i>
-          <i class="fa fa-instagram" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
+            <div class="gs-info-hero-content">
 
-  </div>
+                <span class="gs-info-label">
+                    <i class="bi bi-house-heart"></i>
+                    ABOUT GHARSEWA
+                </span>
+
+                <h1>
+                    Better services.<br>
+                    <span>Better everyday living.</span>
+                </h1>
+
+                <p>
+                    Connecting people with home service professionals
+                    through simple and accessible technology.
+                </p>
+
+                <a href="/services" class="gs-info-btn">
+                    Explore Our Services
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= OUR STORY ================= -->
+
+    <section class="gs-info-section">
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <div class="gs-story-image">
+
+                        <img src="{% static 'img/service.jpg' %}"
+                             alt="Home maintenance services"
+                             loading="lazy">
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <span class="gs-info-label">WHO WE ARE</span>
+
+                    <h2 class="gs-info-heading">
+                        Simplifying home maintenance.
+                    </h2>
+
+                    <p class="gs-info-description">
+                        GharSewa is a home service platform designed
+                        to connect customers with experienced
+                        service professionals.
+                    </p>
+
+                    <p class="gs-info-description">
+                        From plumbing and electrical work to bathroom
+                        repairs and furniture maintenance, we bring
+                        everyday home services together in one
+                        convenient platform.
+                    </p>
+
+                    <p class="gs-info-description">
+                        Our goal is to make finding and booking
+                        home services easier through technology.
+                    </p>
+
+                    <div class="gs-info-checklist">
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Accessible home maintenance services
+                        </span>
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Professional service providers
+                        </span>
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Convenient online service booking
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= MISSION AND VISION ================= -->
+
+    <section class="gs-info-section gs-info-light">
+        <div class="container">
+
+            <div class="gs-info-centered">
+
+                <span class="gs-info-label">OUR PURPOSE</span>
+
+                <h2 class="gs-info-heading">
+                    What drives us
+                </h2>
+
+                <p>
+                    Building a simpler way to access home services.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <article class="gs-purpose-card">
+
+                        <div class="gs-info-icon">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+
+                        <h3>Our Mission</h3>
+
+                        <p>
+                            To simplify home maintenance by connecting
+                            customers with service professionals
+                            through an accessible online platform.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <article class="gs-purpose-card">
+
+                        <div class="gs-info-icon">
+                            <i class="bi bi-eye"></i>
+                        </div>
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            To improve people's everyday lives
+                            through technology solutions that
+                            bring quality home services directly
+                            to their doorsteps.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= OUR VALUES ================= -->
+
+    <section class="gs-info-section">
+        <div class="container">
+
+            <div class="gs-info-centered">
+
+                <span class="gs-info-label">OUR VALUES</span>
+
+                <h2 class="gs-info-heading">
+                    What matters to us
+                </h2>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <article class="gs-value-card">
+
+                        <div class="gs-info-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <h3>Quality</h3>
+
+                        <p>
+                            Helping customers find professionals
+                            for their home maintenance needs.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="gs-value-card">
+
+                        <div class="gs-info-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h3>Customer Focus</h3>
+
+                        <p>
+                            Designing a convenient experience
+                            around everyday customer needs.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="gs-value-card">
+
+                        <div class="gs-info-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+
+                        <h3>Innovation</h3>
+
+                        <p>
+                            Using technology to make home
+                            services more accessible.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= OUR TEAM ================= -->
+
+    <section class="gs-info-section gs-info-light">
+        <div class="container">
+
+            <div class="gs-info-centered">
+
+                <span class="gs-info-label">THE PEOPLE BEHIND GHARSEWA</span>
+
+                <h2 class="gs-info-heading">
+                    Meet our team
+                </h2>
+
+                <p>
+                    The team behind the GharSewa project.
+                </p>
+
+            </div>
+
+            <div class="row justify-content-center g-4">
+
+                <!-- Manoj Khanal -->
+
+                <div class="col-sm-6 col-lg-4">
+
+                    <article class="gs-team-card">
+
+                        <div class="gs-team-image">
+
+                            <img src="{% static 'img/about/mk.jpg' %}"
+                                 alt="Manoj Khanal"
+                                 loading="lazy">
+
+                        </div>
+
+                        <div class="gs-team-body">
+
+                            <h3>Manoj Khanal</h3>
+
+                            <span class="gs-team-role">
+                                Project Leader
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Jayanta Poudel -->
+
+                <div class="col-sm-6 col-lg-4">
+
+                    <article class="gs-team-card">
+
+                        <div class="gs-team-image">
+
+                            <img src="{% static 'img/about/jp.jpg' %}"
+                                 alt="Jayanta Poudel"
+                                 loading="lazy">
+
+                        </div>
+
+                        <div class="gs-team-body">
+
+                            <h3>Jayanta Poudel</h3>
+
+                            <span class="gs-team-role">
+                                Project Assistant
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Arjun Shrestha -->
+
+                <div class="col-sm-6 col-lg-4">
+
+                    <article class="gs-team-card">
+
+                        <div class="gs-team-image">
+
+                            <img src="{% static 'img/about/arjun.jpg' %}"
+                                 alt="Arjun Shrestha"
+                                 loading="lazy">
+
+                        </div>
+
+                        <div class="gs-team-body">
+
+                            <h3>Arjun Shrestha</h3>
+
+                            <span class="gs-team-role">
+                                Project Assistant
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="gs-info-section">
+        <div class="container">
+
+            <div class="gs-info-cta">
+
+                <div>
+
+                    <h2>Let's make home maintenance easier.</h2>
+
+                    <p>
+                        Discover our services or get in touch with us.
+                    </p>
+
+                </div>
+
+                <div class="gs-info-actions">
+
+                    <a href="/services" class="gs-info-btn-white">
+                        Explore Services
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'contact' %}"
+                       class="gs-info-btn-transparent">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
 </div>
 
 {% endblock body %}

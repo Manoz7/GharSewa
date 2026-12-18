@@ -1,306 +1,754 @@
-<!DOCTYPE html>
-<html lang="en">
+
+{% extends 'base.html' %}
 {% load static %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+{% block title %}Edit Profile{% endblock title %}
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock css %}
 
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+{% block body %}
 
-    <title>GharSewa | Edit Profile</title>
+<div class="gs-profile-page">
 
-   
-</head>
+    <!-- Page Header -->
+
+    <section class="gs-profile-hero">
+        <div class="container">
+
+            <nav class="gs-profile-breadcrumb" aria-label="Breadcrumb">
+
+                <a href="/">Home</a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <a href="{% url 'profile' %}">My Profile</a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span>Edit Profile</span>
+
+            </nav>
+
+            <span class="gs-profile-label">
+
+                <i class="bi bi-pencil-square"></i>
+
+                ACCOUNT SETTINGS
+
+            </span>
+
+            <h1>Edit your profile.</h1>
+
+            <p>
+                Keep your personal information and
+                account details up to date.
+            </p>
+
+        </div>
+    </section>
 
 
-<body>
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1c2331;">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="/"><img src="{% static 'img/logo.png' %}" style="width: 100px;" /></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-weight: 600;">
+    <!-- Edit Profile Content -->
 
-                    <li class="nav-item" style="margin-left: 15px;">
-                        <a class="nav-link active" aria-current="page" href="/"> <i class="fa fa-home"
-                                style="padding-right: 5px;"></i>Home</a>
-                    </li>
-                    <li class="nav-item" style="margin-left: 15px;">
-                        <a class="nav-link" href="/about"><i class="fa fa-file"
-                                style="padding-right: 5px;"></i>About</a>
-                    </li>
-                    <li class="nav-item" style="margin-left: 15px;">
-                        <a class="nav-link" href="/services"><i class="fa fa-car"
-                                style="padding-right: 5px;"></i>Services</a>
-                    </li>
-                    <li class="nav-item" style="margin-left: 15px;">
-                        <a class="nav-link" href="{% url 'search_user' %}"><i class="fa fa-search"
-                                style="padding-right: 5px;"></i>Search Service Provider</a>
-                    </li>
-                    <li class="nav-item" style="margin-left: 15px;">
-                        <a class="nav-link" href="/contact"><i class="fa fa-phone"
-                                style="padding-right: 5px;"></i>Contact</a>
-                    </li>
+    <section class="gs-profile-section">
+        <div class="container">
 
-                </ul>
-                <form class="d-flex" action="/search" method="GET">
-                    <input class="form-control me-2" type="search" name="search" id="search"
-                        placeholder="Search Services" aria-label="Search" required>
-                    <button class="btn btn-outline-primary" type="submit"><i class="fa fa-search"></i></button>
-                </form>
-                <div class="m-2">
+            <div class="row g-4 align-items-start">
 
-                    {% if user.is_authenticated %}
+                <!-- Account Overview -->
 
-                    <span class="dropdown">
-                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userid"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Welcome {{request.user}}
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="userid">
-                            {% if user.is_superuser%}
-                            <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
+                <div class="col-lg-4">
+
+                    <aside class="gs-profile-card gs-profile-overview">
+
+                        <div class="gs-profile-avatar">
+
+                            {% if user.image %}
+
+                            <img src="{{ user.image.url }}"
+                                 alt="Current profile picture"
+                                 id="sidebarProfilePreview">
 
                             {% else %}
-                            <a class="dropdown-item" href="{% url 'profile' %}">Profile</a>
+
+                            <img id="sidebarProfilePreview"
+                                 alt="Profile picture preview"
+                                 hidden>
+
+                            <i class="bi bi-person"
+                               id="sidebarProfileFallback"></i>
+
                             {% endif %}
-                            <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
-                            {% if not user.is_superuser%}
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <a class="dropdown-item" href="{% url 'booking_details' %}">Booking Details</a>
+
+                        </div>
+
+                        <h2>
+                            {{ user.user.first_name }}
+                            {{ user.user.last_name }}
+                        </h2>
+
+                        <p class="gs-profile-username">
+                            @{{ user.user.username }}
+                        </p>
+
+                        <span class="gs-profile-role">
+
+                            {% if page %}
+
+                            <i class="bi bi-briefcase"></i>
+                            Service Professional
+
+                            {% else %}
+
+                            <i class="bi bi-person"></i>
+                            Customer
+
                             {% endif %}
-                        </ul>
-                    </span>
 
-                    {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-primary mx-2" type="button">Login</a>
+                        </span>
 
-                    <span class="dropdown">
-                        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Sign up
-                        </button>
-                        <ul class="dropdown-menu  dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                            <a class="dropdown-item" href="{% url 'user_register' %}">User</a>
-                            <a class="dropdown-item" href="{% url 'customer_register' %}">Customer</a>
-                        </ul>
-                    </span>
+                        <hr class="gs-profile-divider">
+
+                        <div class="gs-profile-navigation">
+
+                            <a href="{% url 'profile' %}"
+                               class="gs-profile-nav-link">
+
+                                <i class="bi bi-person-circle"></i>
+
+                                <span>My Profile</span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a href="{% url 'editprofile' %}"
+                               class="gs-profile-nav-link active"
+                               aria-current="page">
+
+                                <i class="bi bi-pencil-square"></i>
+
+                                <span>Edit Profile</span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a href="{% url 'booking_details' %}"
+                               class="gs-profile-nav-link">
+
+                                <i class="bi bi-calendar-check"></i>
+
+                                <span>
+                                    {% if page %}
+                                        Manage Bookings
+                                    {% else %}
+                                        My Bookings
+                                    {% endif %}
+                                </span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                        </div>
+
+                        <hr class="gs-profile-divider">
+
+                        <div class="gs-profile-sidebar-help">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <p>
+                                Keep your contact information accurate
+                                for a smoother booking experience.
+                            </p>
+
+                        </div>
+
+                    </aside>
+
                 </div>
 
-                {% endif %}
+
+                <!-- Profile Edit Form -->
+
+                <div class="col-lg-8">
+
+                    <form action=""
+                          method="POST"
+                          enctype="multipart/form-data"
+                          id="profileEditForm">
+
+                        {% csrf_token %}
+
+
+                        <!-- Personal Information -->
+
+                        <div class="gs-profile-card">
+
+                            <div class="gs-profile-card-header">
+
+                                <div class="gs-profile-heading">
+
+                                    <div class="gs-profile-icon">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h2>Personal information</h2>
+
+                                        <p>
+                                            Update your account and contact details.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-4">
+
+                                <!-- Username -->
+
+                                <div class="col-12">
+
+                                    <label for="username"
+                                           class="gs-profile-form-label">
+                                        Username
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-at"></i>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="username"
+                                               name="username"
+                                               value="{{ user.user.username }}"
+                                               placeholder="Enter your username"
+                                               autocomplete="username">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- First Name -->
+
+                                <div class="col-md-6">
+
+                                    <label for="fname"
+                                           class="gs-profile-form-label">
+                                        First Name
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-person"></i>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="fname"
+                                               name="fname"
+                                               value="{{ user.user.first_name }}"
+                                               placeholder="First name"
+                                               autocomplete="given-name">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Last Name -->
+
+                                <div class="col-md-6">
+
+                                    <label for="lname"
+                                           class="gs-profile-form-label">
+                                        Last Name
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-person"></i>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="lname"
+                                               name="lname"
+                                               value="{{ user.user.last_name }}"
+                                               placeholder="Last name"
+                                               autocomplete="family-name">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Email -->
+
+                                <div class="col-md-6">
+
+                                    <label for="email"
+                                           class="gs-profile-form-label">
+                                        Email Address
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-envelope"></i>
+
+                                        <input type="email"
+                                               class="form-control"
+                                               id="email"
+                                               name="email"
+                                               value="{{ user.user.email }}"
+                                               placeholder="name@example.com"
+                                               autocomplete="email">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Phone Number -->
+
+                                <div class="col-md-6">
+
+                                    <label for="phone"
+                                           class="gs-profile-form-label">
+                                        Phone Number
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-telephone"></i>
+
+                                        <input type="tel"
+                                               class="form-control"
+                                               id="phone"
+                                               name="phone"
+                                               value="{{ user.phone }}"
+                                               placeholder="Enter phone number"
+                                               autocomplete="tel">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Address -->
+
+                                <div class="col-12">
+
+                                    <label for="address"
+                                           class="gs-profile-form-label">
+                                        Full Address
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-geo-alt"></i>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="address"
+                                               name="address"
+                                               value="{{ user.address }}"
+                                               placeholder="Enter your address"
+                                               autocomplete="street-address">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Profile Picture -->
+
+                        <div class="gs-profile-card mt-4">
+
+                            <div class="gs-profile-card-header">
+
+                                <div class="gs-profile-heading">
+
+                                    <div class="gs-profile-icon">
+                                        <i class="bi bi-camera"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h2>Profile picture</h2>
+
+                                        <p>
+                                            Personalize your account
+                                            with a profile photo.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-upload">
+
+                                <div class="gs-profile-upload-avatar">
+
+                                    {% if user.image %}
+
+                                    <img src="{{ user.image.url }}"
+                                         id="profileImagePreview"
+                                         alt="Profile picture preview">
+
+                                    {% else %}
+
+                                    <img id="profileImagePreview"
+                                         alt="Profile picture preview"
+                                         hidden>
+
+                                    <i class="bi bi-person"
+                                       id="profileImageFallback"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="gs-profile-upload-content">
+
+                                    <label for="image"
+                                           class="gs-profile-form-label">
+
+                                        Upload a new profile picture
+
+                                    </label>
+
+                                    <input type="file"
+                                           class="form-control"
+                                           name="image"
+                                           id="image"
+                                           accept="image/*">
+
+                                    <small class="gs-profile-form-help">
+                                        Choose an image file.
+                                        Leave empty to keep your current picture.
+                                    </small>
+
+                                    <span id="profileImageName"
+                                          class="gs-profile-file-name"
+                                          aria-live="polite"></span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        {% if page %}
+
+                        <!-- Professional Information -->
+
+                        <div class="gs-profile-card mt-4">
+
+                            <div class="gs-profile-card-header">
+
+                                <div class="gs-profile-heading">
+
+                                    <div class="gs-profile-icon">
+                                        <i class="bi bi-briefcase"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h2>Professional information</h2>
+
+                                        <p>
+                                            Update your service category,
+                                            experience and work location.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-4">
+
+                                <!-- Service Category -->
+
+                                <div class="col-md-6">
+
+                                    <label for="service"
+                                           class="gs-profile-form-label">
+                                        Service Category
+                                    </label>
+
+                                    <select class="form-select"
+                                            name="service"
+                                            id="service"
+                                            required>
+
+                                        {% if user.service %}
+
+                                        <option value="{{ user.service.service_id }}"
+                                                selected>
+
+                                            {{ user.service }}
+
+                                        </option>
+
+                                        {% else %}
+
+                                        <option value="" selected disabled>
+                                            Select a service
+                                        </option>
+
+                                        {% endif %}
+
+                                        {% for service in services %}
+
+                                            {% if service.service_id != user.service.service_id %}
+
+                                            <option value="{{ service.service_id }}">
+
+                                                {{ service }}
+
+                                            </option>
+
+                                            {% endif %}
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Experience -->
+
+                                <div class="col-md-6">
+
+                                    <label for="exp"
+                                           class="gs-profile-form-label">
+                                        Work Experience (Years)
+                                    </label>
+
+                                    <div class="gs-profile-input">
+
+                                        <i class="bi bi-award"></i>
+
+                                        <input type="number"
+                                               name="exp"
+                                               id="exp"
+                                               class="form-control"
+                                               value="{{ user.experience }}"
+                                               min="0"
+                                               step="any"
+                                               placeholder="Years of experience">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Working Location -->
+
+                                <div class="col-12">
+
+                                    <label for="city"
+                                           class="gs-profile-form-label">
+                                        Work Location
+                                    </label>
+
+                                    <select class="form-select"
+                                            name="city"
+                                            id="city">
+
+                                        {% if user.city %}
+
+                                        <option value="{{ user.city.id }}"
+                                                selected>
+
+                                            {{ user.city }}
+
+                                        </option>
+
+                                        {% else %}
+
+                                        <option value="" selected>
+                                            Select a location
+                                        </option>
+
+                                        {% endif %}
+
+                                        {% for i in city %}
+
+                                            {% if i.id != user.city.id %}
+
+                                            <option value="{{ i.id }}">
+                                                {{ i }}
+                                            </option>
+
+                                            {% endif %}
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Training Certificate -->
+
+                        <div class="gs-profile-card mt-4">
+
+                            <div class="gs-profile-card-header">
+
+                                <div class="gs-profile-heading">
+
+                                    <div class="gs-profile-icon">
+                                        <i class="bi bi-patch-check"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h2>Training certificate</h2>
+
+                                        <p>
+                                            Manage your uploaded
+                                            professional certificate.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-upload">
+
+                                <div class="gs-profile-upload-certificate">
+
+                                    {% if user.cert %}
+
+                                    <img src="{{ user.cert.url }}"
+                                         id="certificatePreview"
+                                         alt="Training certificate preview">
+
+                                    {% else %}
+
+                                    <img id="certificatePreview"
+                                         alt="Training certificate preview"
+                                         hidden>
+
+                                    <i class="bi bi-file-earmark-image"
+                                       id="certificateFallback"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="gs-profile-upload-content">
+
+                                    <label for="cert"
+                                           class="gs-profile-form-label">
+                                        Upload Certificate
+                                    </label>
+
+                                    <input type="file"
+                                           class="form-control"
+                                           name="cert"
+                                           id="cert"
+                                           accept="image/*">
+
+                                    <small class="gs-profile-form-help">
+                                        Leave empty to keep your
+                                        current certificate.
+                                    </small>
+
+                                    <span id="certificateFileName"
+                                          class="gs-profile-file-name"
+                                          aria-live="polite"></span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <!-- Save Changes -->
+
+                        <div class="gs-profile-card mt-4">
+
+                            <div class="gs-profile-save-bar">
+
+                                <div>
+
+                                    <h3>Save your changes</h3>
+
+                                    <p>
+                                        Review your information before saving.
+                                    </p>
+
+                                </div>
+
+                                <div class="gs-profile-actions">
+
+                                    <a href="{% url 'profile' %}"
+                                       class="gs-profile-btn-outline">
+
+                                        Cancel
+
+                                    </a>
+
+                                    <button type="submit"
+                                            class="gs-profile-btn">
+
+                                        <i class="bi bi-check-lg"></i>
+
+                                        Save Changes
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
             </div>
 
         </div>
-        </div>
-    </nav>
-    <!-- End of Nav Bar -->
+    </section>
 
-    {% if messages %}
-    {% for message in messages %}
-    <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
-        <strong>GharSewa says :- </strong> {{message}}.
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    {% endfor %}
-    {% endif %}
+</div>
 
+{% endblock body %}
 
-    <div class="container my-3">
-
-        <h3 class="mt-2 text-center text-danger">Welcome {{user.user.first_name}} {{user.user.last_name}}, Please Edit
-            Your Profile</h3>
-        <hr>
-
-        <form action="" method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" class="form-control" id="username" name="username" value="{{user.user.username}}"
-                    placeholder="Choose a unique username">
-            </div>
-            <div class="form-group my-2">
-                <div class="row">
-                    <div class="col">
-                        <label for="fname">First Name</label>
-                        <input type="text" class="form-control" id="" name="fname" value="{{user.user.first_name}}"
-                            placeholder="Enter Your First Name">
-                    </div>
-                    <div class="col">
-                        <label for="lname">Last Name</label>
-                        <input type="text" class="form-control" id="lname" name="lname" value="{{user.user.last_name}}"
-                            placeholder="Enter Your Last Name">
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="email">Email address</label>
-                <input type="email" class="form-control" id="email" name="email" value="{{user.user.email}}"
-                    placeholder="name@example.com">
-
-            </div>
-
-            <div class="form-group my-2">
-                <div class="row">
-                    <div class="col">
-                        <label>Full Address</label>
-                        <input type="text" class="form-control" id="address" name="address" value="{{user.address}}"
-                            placeholder="Enter Address">
-
-                    </div>
-                    <div class="col">
-
-                        <label>Phone Number</label>
-                        <input type="tel" class="form-control" id="phone" name="phone" value="{{user.phone}}"
-                            placeholder="Enter Phone Number">
-                    </div>
-
-
-                </div>
-            </div>
-
-            <div class="form-group my-2 row">
-                <div class="col-md-6">
-                    <label>Upload Image</label>
-                    <input type="file" name="image" id="image">
-
-                </div>
-                <div class="col-md-6">
-                    <label>Current Image</label>
-                    <img src="{{user.image.url}}" style="width:100px;height:110px">
-                </div>
-
-
-            </div>
-
-            {% if page %}
-            <div class="form-group my-2 row">
-                <div class="col-md-6">
-                    <label>Upload Certificate</label>
-                    <input type="file" name="cert" id="cert">
-
-                </div>
-                <div class="col-md-6">
-                    <label>Current Certificate</label>
-                    <img src="{{user.cert.url}}" style="width:100px;height:110px">
-                </div>
-
-
-            </div>
-
-            <div class="form-group mb-2">
-                <div class="row">
-                    <div class="col">
-                        <label>Select the Service</label>
-                        <select class="form-select" aria-label="Default select example" name="service" id="service"
-                            required>
-                            <option value="{{user.service.service_id}}" selected>{{user.service}}</option>
-                            {% for service in services %}
-
-                            <option value="{{service.service_id}}">{{service}}</option>
-
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="col">
-                        <label>Experience: (In years)</label>
-                        <input type="number" name="exp" class="form-control" value="{{user.experience}}">
-                    </div>
-                    <div class="col">
-                        <label>Choose your working location: </label>
-                        <select class="form-select" aria-label="Default select example" name="city" id="city">
-                            <option value="{{user.city.id}}">{{user.city}}</option>
-                            {% for i in city %}
-
-                            <option value="{{i.id}}">{{i}}</option>
-
-                            {% endfor %}
-                        </select>
-                    </div>
-                </div>
-
-            </div>
-            {% else %}
-
-            {% endif %}
-
-
-            <button type="submit" class="btn btn-outline-primary">Submit</button>
-            <a href="{% url 'profile' %}" class="btn btn-outline-danger">Cancel</a>
-
-        </form>
-
-    </div>
-    <!-- ======= Footer ======= -->
-
-    <footer class="text-white" style="background-color: #1c2331;">
-        <div class="container p-4">
-            <div class="row">
-                <div class="col-lg-6 col-md-12 mb-4">
-                    <h5 class="text-uppercase fw-bold">Ghar Sewa</h5>
-                    <hr class="mb-4 mt-0 d-inline-block mx-auto"
-                        style="width: 123px; background-color: #7c4dff; height: 2px" />
-                    <p>
-                        The vision of Ghar Sewa is to serve all the customers requirement services and improve the
-                        quality of
-                        people's lives through technology solutions by providing quality services at their
-                        doorsteps.
-                    </p>
-                </div>
-
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 class="text-uppercase fw-bold">Useful links</h5>
-                    <hr class="mb-4 mt-0 d-inline-block mx-auto"
-                        style="width: 138px; background-color: #7c4dff; height: 2px" />
-                    <p>
-                        <a href="#!" class="text-white">Home</a>
-                    </p>
-                    <p>
-                        <a href="#!" class="text-white">Services</a>
-                    </p>
-                    <p>
-                        <a href="#!" class="text-white">Contact Us</a>
-                    </p>
-                    <p>
-                        <a href="#!" class="text-white">Pricing</a>
-                    </p>
-                </div>
-
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 class="text-uppercase fw-bold">Contact</h5>
-                    <hr class="mb-4 mt-0 d-inline-block mx-auto"
-                        style="width: 80px; background-color: #7c4dff; height: 2px" />
-                    <p><i class="fa fa-home mr-3"></i> Koteshwor-35, Kathmandu</p>
-                    <p><i class="fa fa-envelope mr-3"></i> gharsewa34@gmail.com</p>
-                    <p><i class="fa fa-phone mr-3"></i> 01 - 234 567</p>
-                </div>
-            </div>
-        </div>
-        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
-            © 2021 Ghar Sewa. All Rights Reserved.
-        </div>
-    </footer>
-
-    <!-- End of footer -->
-
-    <!-- JavaScript Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
-
-
-</body>
-
-</html>
+{% block js %}
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock js %}

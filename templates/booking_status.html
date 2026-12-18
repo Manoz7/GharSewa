@@ -1,103 +1,521 @@
+
 {% extends 'base.html' %}
-{% block title %} Booking Status {% endblock %}
+{% load static %}
+
+{% block title %}Booking Status{% endblock title %}
 
 {% block css %}
-<style>
-
-</style>
-{% endblock %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+<link rel="stylesheet" href="{% static 'css/bookings.css' %}">
+{% endblock css %}
 
 {% block body %}
-<div class="container-fluid cover-height">
 
-    {% if not request.user %}
-    <div class="container my-3">
+<div class="gs-services-page gs-bookings-page">
 
-        <div class="card">
-            <div class="card-header">
-                <h3 class="text-center">Service and Service Provider to be booked:: </h3>
-            </div>
-            <div class="card-body row">
-                <div class="col-md-4">
-                    <h6 class="text-danger"><u> Service details</u></h6>
-                    <h2 class="card-title">{{book.user.service.service_name}}</h2>
+    <!-- Page Header -->
 
+    <section class="gs-page-hero">
+        <div class="container">
 
-                </div>
-                <div class="col-md-1 m-3">
-                    <h1> ==> </h1>
-                </div>
-                <div class="col-md-2">
-                    <img src="{{book.customer.image.url}}" alt="Customer Image" width="150px" height="150px">
-                </div>
-                <div class="col-md-4 p-0 m-0">
-                    <h6 class="text-danger"><u> Cutomers Provider details</u></h6>
-                    <p class="m-0">Full Name: {{book.customer.user.first_name}} {{book.customer.user.last_name}}</p>
-                    <p class="m-0">Contact: {{book.customer.phone}}</p>
-                    <p class="m-0">Address: {{book.customer.address}}</p>
-                </div>
+            <nav class="gs-breadcrumb" aria-label="Breadcrumb">
 
+                <a href="/">Home</a>
 
+                <i class="bi bi-chevron-right"></i>
 
-            </div>
+                <a href="{% url 'booking_details' %}">
+                    Bookings
+                </a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span>Booking #{{ book.id }}</span>
+
+            </nav>
+
+            <span class="gs-page-label">
+
+                <i class="bi bi-calendar-check"></i>
+
+                BOOKING DETAILS
+
+            </span>
+
+            <h1>Booking #{{ book.id }}</h1>
+
+            <p>
+                Review your service information,
+                booking schedule and current status.
+            </p>
+
         </div>
-    </div>
+    </section>
 
 
-    {% else %}
+    <!-- Booking Details -->
 
-    <div class="container my-3">
+    <section class="gs-page-section">
+        <div class="container">
 
-        <div class="card">
-            <div class="card-header">
-                <h3 class="text-center">Service and Service Provider to be booked:: </h3>
+            <!-- Current Status -->
+
+            <div class="gs-bk-status-banner">
+
+                <div class="gs-bk-status-banner-content">
+
+                    <div class="gs-bk-icon">
+                        <i class="bi bi-calendar2-check"></i>
+                    </div>
+
+                    <div>
+
+                        <small>Current Booking Status</small>
+
+                        {% if book.status.status == 'Accept' %}
+
+                        <h2>Booking accepted</h2>
+
+                        <p>
+                            The professional has accepted
+                            this service request.
+                        </p>
+
+                        {% elif book.status.status == 'Reject' %}
+
+                        <h2>Booking rejected</h2>
+
+                        <p>
+                            This service request has been declined.
+                        </p>
+
+                        {% else %}
+
+                        <h2>Booking status</h2>
+
+                        <p>
+                            Review the current status of this request.
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                {% if book.status.status == 'Accept' %}
+
+                <span class="gs-bk-status gs-bk-accepted">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Accepted
+
+                </span>
+
+                {% elif book.status.status == 'Reject' %}
+
+                <span class="gs-bk-status gs-bk-rejected">
+
+                    <i class="bi bi-x-circle-fill"></i>
+
+                    Rejected
+
+                </span>
+
+                {% else %}
+
+                <span class="gs-bk-status gs-bk-pending">
+
+                    <i class="bi bi-clock"></i>
+
+                    {{ book.status.status|default:"Pending" }}
+
+                </span>
+
+                {% endif %}
+
             </div>
-            <div class="card-body row">
-                <div class="col-md-4">
-                    <h6 class="text-danger"><u> Service details</u></h6>
-                    <h2 class="card-title">{{book.user.service.service_name}}</h2>
 
 
-                </div>
-                <div class="col-md-1 m-3">
-                    <h1> ==> </h1>
-                </div>
-                <div class="col-md-2">
-                    <img src="{{book.user.image.url}}" alt="Customer Image" width="150px" height="150px">
-                </div>
-                <div class="col-md-4 p-0 m-0">
-                    <h6 class="text-danger"><u> Service Provider details</u></h6>
-                    <p class="m-0">Full Name: {{book.user.user.first_name}} {{book.user.user.last_name}}</p>
-                    <p class="m-0">Contact: {{book.user.phone}}</p>
-                    <p class="m-0">Address: {{book.user.address}}</p>
-                    <p class="m-0">Experience: {{book.user.experience}} years</p>
+            <div class="row g-4 align-items-start">
+
+                <!-- Service and Schedule -->
+
+                <div class="col-lg-7">
+
+                    <div class="gs-bk-card">
+
+                        <div class="gs-bk-card-heading">
+
+                            <div class="gs-bk-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Service information</h2>
+
+                                <p>
+                                    Details of the requested service.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gs-bk-service-detail">
+
+                            {% if book.user.service.image %}
+
+                            <img src="{{ book.user.service.image.url }}"
+                                 alt="{{ book.user.service.service_name }}">
+
+                            {% else %}
+
+                            <div class="gs-bk-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                            {% endif %}
+
+                            <div>
+
+                                <small>Booked Service</small>
+
+                                <h3>
+                                    {{ book.user.service.service_name }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="gs-bk-divider">
+
+                        <h3 class="gs-bk-section-title">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            Booking schedule
+
+                        </h3>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+
+                                <div class="gs-bk-schedule-item">
+
+                                    <i class="bi bi-calendar-event"></i>
+
+                                    <small>Booking Date</small>
+
+                                    <strong>{{ book.book_date }}</strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <div class="gs-bk-schedule-item">
+
+                                    <i class="bi bi-calendar-range"></i>
+
+                                    <small>Duration</small>
+
+                                    <strong>
+                                        {{ book.book_days }} days
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <div class="gs-bk-schedule-item">
+
+                                    <i class="bi bi-clock"></i>
+
+                                    <small>Service Hours</small>
+
+                                    <strong>
+                                        {{ book.book_hours }} hours
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="gs-bk-divider">
+
+                        <!-- Pricing Information -->
+
+                        <h3 class="gs-bk-section-title">
+
+                            <i class="bi bi-wallet2"></i>
+
+                            Pricing information
+
+                        </h3>
+
+                        <div class="gs-bk-price">
+
+                            <span>Indicative price</span>
+
+                            <strong>Rs. 1,000</strong>
+
+                        </div>
+
+                        <div class="gs-bk-notice">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <div>
+
+                                <strong>Final pricing may vary</strong>
+
+                                <p>
+                                    Confirm the final service cost
+                                    directly with the professional.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
+
+                <!-- Customer / Provider Information -->
+
+                <div class="col-lg-5">
+
+                    <aside class="gs-bk-card">
+
+                        {% if request.user.id == book.user.user.id %}
+
+                        <!-- Provider Viewing Customer -->
+
+                        <h2>Customer information</h2>
+
+                        <div class="gs-bk-person">
+
+                            <div class="gs-bk-avatar">
+
+                                {% if book.customer.image %}
+
+                                <img src="{{ book.customer.image.url }}"
+                                     alt="{{ book.customer.user.first_name }}">
+
+                                {% else %}
+
+                                <i class="bi bi-person"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    {{ book.customer.user.first_name }}
+                                    {{ book.customer.user.last_name }}
+                                </h3>
+
+                                <span>Customer</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gs-bk-info">
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <div>
+
+                                    <small>Contact Number</small>
+
+                                    <a href="tel:{{ book.customer.phone }}">
+                                        {{ book.customer.phone }}
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                <div>
+
+                                    <small>Customer Address</small>
+
+                                    <strong>
+                                        {{ book.customer.address }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% elif request.user.id == book.customer.user.id or request.user.is_superuser %}
+
+                        <!-- Customer Viewing Provider -->
+
+                        <h2>Service professional</h2>
+
+                        <div class="gs-bk-person">
+
+                            <div class="gs-bk-avatar">
+
+                                {% if book.user.image %}
+
+                                <img src="{{ book.user.image.url }}"
+                                     alt="{{ book.user.user.first_name }}">
+
+                                {% else %}
+
+                                <i class="bi bi-person"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    {{ book.user.user.first_name }}
+                                    {{ book.user.user.last_name }}
+                                </h3>
+
+                                <span>
+                                    {{ book.user.service.service_name }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gs-bk-info">
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <div>
+
+                                    <small>Contact Number</small>
+
+                                    <a href="tel:{{ book.user.phone }}">
+                                        {{ book.user.phone }}
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                <div>
+
+                                    <small>Address</small>
+
+                                    <strong>
+                                        {{ book.user.address }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-briefcase"></i>
+
+                                <div>
+
+                                    <small>Experience</small>
+
+                                    <strong>
+                                        {{ book.user.experience }} years
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <h2>Participant information</h2>
+
+                        <p class="gs-bk-help">
+                            Participant information is unavailable
+                            for this account.
+                        </p>
+
+                        {% endif %}
+
+                        <hr class="gs-bk-divider">
+
+                        <div class="gs-bk-help-box">
+
+                            <i class="bi bi-headset"></i>
+
+                            <div>
+
+                                <strong>Need help with this booking?</strong>
+
+                                <a href="{% url 'contact' %}">
+                                    Contact our team
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
 
             </div>
+
+
+            <!-- Navigation -->
+
+            <div class="gs-bk-bottom-actions">
+
+                <a href="{% url 'booking_details' %}"
+                   class="gs-action-outline">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back to Bookings
+
+                </a>
+
+            </div>
+
         </div>
-    </div>
+    </section>
 
-    {% endif %}
-    <div class="container my-3">
-
-        <div class="card">
-            <div class="card-header">
-                <h3 class="text-center">Booking Details </h3>
-            </div>
-            <div class="card-body row">
-
-                <div class="text-center">
-                    <p>Booking Date: {{book.book_date}}</p>
-                    <p>Booking_Days: {{book.book_days}} days</p>
-                    <p>Booking_Hours : {{book.book_hours}} hours</p>
-                    <p class="m-0">Price: Rs. 1000 </p>
-                    <p class="m-0 text-grey">*Price may defer according to Service Providers!</p>
-                </div>
-
-
-            </div>
-        </div>
-    </div>
 </div>
-{% endblock %}
+
+{% endblock body %}

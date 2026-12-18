@@ -1,0 +1,876 @@
+
+/* =========================================
+   GharSewa 2.0
+   Booking and Booking Management
+========================================= */
+
+.gs-bookings-page {
+    --bk-primary: #0f766e;
+    --bk-primary-dark: #115e59;
+    --bk-primary-light: #f0fdfa;
+    --bk-heading: #0f172a;
+    --bk-text: #475569;
+    --bk-muted: #64748b;
+    --bk-background: #f8fafc;
+    --bk-border: #e2e8f0;
+    --bk-white: #ffffff;
+
+    min-height: 75vh;
+}
+
+
+/* =========================================
+   Shared Booking Cards
+========================================= */
+
+.gs-bookings-page .gs-bk-card {
+    padding: 30px;
+    background: var(--bk-white);
+    border: 1px solid var(--bk-border);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.025);
+}
+
+.gs-bookings-page .gs-bk-card h2 {
+    color: var(--bk-heading);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+}
+
+.gs-bookings-page .gs-bk-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--bk-border);
+}
+
+.gs-bookings-page .gs-bk-card-heading h2 {
+    margin-bottom: 7px;
+}
+
+.gs-bookings-page .gs-bk-card-heading p {
+    color: var(--bk-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.gs-bookings-page .gs-bk-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: var(--bk-primary-light);
+    color: var(--bk-primary);
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.gs-bookings-page .gs-bk-divider {
+    margin: 26px 0;
+    border: 0;
+    border-top: 1px solid var(--bk-border);
+    opacity: 1;
+}
+
+.gs-bookings-page .gs-bk-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--bk-heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.gs-bookings-page .gs-bk-section-title i {
+    color: var(--bk-primary);
+}
+
+
+/* =========================================
+   Booking Form
+========================================= */
+
+.gs-bookings-page .form-control,
+.gs-bookings-page .form-select {
+    min-height: 50px;
+    border: 1px solid var(--bk-border);
+    border-radius: 10px;
+    color: var(--bk-heading);
+    font-size: 14px;
+}
+
+.gs-bookings-page .form-control:focus,
+.gs-bookings-page .form-select:focus {
+    border-color: var(--bk-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.gs-bookings-page .gs-bk-help {
+    display: block;
+    margin-top: 8px;
+    color: var(--bk-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.gs-bookings-page .gs-bk-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+
+/* =========================================
+   Booking Notice
+========================================= */
+
+.gs-bookings-page .gs-bk-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    margin-top: 25px;
+    background: var(--bk-primary-light);
+    border: 1px solid #ccfbf1;
+    border-radius: 10px;
+}
+
+.gs-bookings-page .gs-bk-notice > i {
+    flex-shrink: 0;
+    color: var(--bk-primary);
+    font-size: 20px;
+}
+
+.gs-bookings-page .gs-bk-notice strong {
+    display: block;
+    color: var(--bk-primary-dark);
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 6px;
+}
+
+.gs-bookings-page .gs-bk-notice p {
+    color: var(--bk-text);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Booking Summary
+========================================= */
+
+.gs-bookings-page .gs-bk-summary {
+    position: sticky;
+    top: 100px;
+}
+
+.gs-bookings-page .gs-bk-service {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: var(--bk-background);
+    border: 1px solid var(--bk-border);
+    border-radius: 12px;
+}
+
+.gs-bookings-page .gs-bk-service small,
+.gs-bookings-page .gs-bk-service-detail small {
+    display: block;
+    color: var(--bk-muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.gs-bookings-page .gs-bk-service h3,
+.gs-bookings-page .gs-bk-service-detail h3 {
+    color: var(--bk-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Participant Profile
+========================================= */
+
+.gs-bookings-page .gs-bk-person {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    margin-bottom: 15px;
+}
+
+.gs-bookings-page .gs-bk-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    overflow: hidden;
+    background: var(--bk-primary-light);
+    border: 2px solid var(--bk-border);
+    border-radius: 50%;
+    color: var(--bk-primary);
+    font-size: 30px;
+}
+
+.gs-bookings-page .gs-bk-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gs-bookings-page .gs-bk-person h3 {
+    color: var(--bk-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.gs-bookings-page .gs-bk-person span {
+    color: var(--bk-primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   Participant Information
+========================================= */
+
+.gs-bookings-page .gs-bk-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gs-bookings-page .gs-bk-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.gs-bookings-page .gs-bk-info-row > i {
+    flex-shrink: 0;
+    width: 20px;
+    margin-top: 4px;
+    color: var(--bk-primary);
+    font-size: 18px;
+}
+
+.gs-bookings-page .gs-bk-info-row > div {
+    min-width: 0;
+}
+
+.gs-bookings-page .gs-bk-info-row small {
+    display: block;
+    color: var(--bk-muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.gs-bookings-page .gs-bk-info-row strong,
+.gs-bookings-page .gs-bk-info-row a {
+    color: var(--bk-heading);
+    font-size: 14px;
+    font-weight: 550;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.gs-bookings-page .gs-bk-info-row a:hover {
+    color: var(--bk-primary);
+}
+
+
+/* =========================================
+   Support Information
+========================================= */
+
+.gs-bookings-page .gs-bk-help-box {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.gs-bookings-page .gs-bk-help-box > i {
+    color: var(--bk-primary);
+    font-size: 25px;
+}
+
+.gs-bookings-page .gs-bk-help-box strong {
+    display: block;
+    color: var(--bk-heading);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.gs-bookings-page .gs-bk-help-box a {
+    color: var(--bk-primary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.gs-bookings-page .gs-bk-help-box a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Booking Management Toolbar
+========================================= */
+
+.gs-bookings-page .gs-bk-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.gs-bookings-page .gs-bk-toolbar h2 {
+    color: var(--bk-heading);
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    margin-bottom: 7px;
+}
+
+.gs-bookings-page .gs-bk-toolbar p {
+    color: var(--bk-muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Booking Overview
+========================================= */
+
+.gs-bookings-page .gs-bk-overview {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 280px;
+    padding: 22px;
+    margin-bottom: 28px;
+    background: var(--bk-white);
+    border: 1px solid var(--bk-border);
+    border-radius: 15px;
+}
+
+.gs-bookings-page .gs-bk-overview small {
+    display: block;
+    color: var(--bk-muted);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.gs-bookings-page .gs-bk-overview h3 {
+    color: var(--bk-heading);
+    font-size: 30px;
+    font-weight: 750;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Booking Table
+========================================= */
+
+.gs-bookings-page .gs-bk-table-card {
+    overflow: hidden;
+    background: var(--bk-white);
+    border: 1px solid var(--bk-border);
+    border-radius: 16px;
+}
+
+.gs-bookings-page .gs-bk-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px;
+    border-bottom: 1px solid var(--bk-border);
+}
+
+.gs-bookings-page .gs-bk-table-heading h3 {
+    color: var(--bk-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.gs-bookings-page .gs-bk-table {
+    min-width: 900px;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.gs-bookings-page .gs-bk-table thead th {
+    padding: 15px 18px;
+    background: var(--bk-background);
+    border-bottom: 1px solid var(--bk-border);
+    color: var(--bk-muted);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.gs-bookings-page .gs-bk-table tbody td {
+    padding: 18px;
+    border-bottom: 1px solid var(--bk-border);
+    color: var(--bk-text);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.gs-bookings-page .gs-bk-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.gs-bookings-page .gs-bk-table tbody tr:hover td {
+    background: #fafcfc;
+}
+
+.gs-bookings-page .gs-bk-reference {
+    color: var(--bk-primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.gs-bookings-page .gs-bk-table-service,
+.gs-bookings-page .gs-bk-table-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gs-bookings-page .gs-bk-table-service strong {
+    color: var(--bk-heading);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gs-bookings-page .gs-bk-small-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background: var(--bk-primary-light);
+    color: var(--bk-primary);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.gs-bookings-page .gs-bk-table-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    background: var(--bk-primary-light);
+    color: var(--bk-primary);
+    border-radius: 50%;
+}
+
+.gs-bookings-page .gs-bk-table-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   Booking Status Indicators
+========================================= */
+
+.gs-bookings-page .gs-bk-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gs-bookings-page .gs-bk-accepted {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.gs-bookings-page .gs-bk-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.gs-bookings-page .gs-bk-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+
+/* =========================================
+   Table Action Buttons
+========================================= */
+
+
+/* Secure booking action buttons */
+
+.gs-bookings-page .gs-bk-table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gs-bookings-page .gs-bk-table-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.gs-bookings-page .gs-bk-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* View booking */
+
+.gs-bookings-page .gs-bk-view {
+    background: #f0fdfa;
+    color: #0f766e;
+    border-color: #ccfbf1;
+}
+
+.gs-bookings-page .gs-bk-view:hover {
+    background: #0f766e;
+    color: #ffffff;
+}
+
+/* Accept booking */
+
+.gs-bookings-page .gs-bk-success {
+    background: #f0fdf4;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.gs-bookings-page .gs-bk-success:hover {
+    background: #15803d;
+    color: #ffffff;
+}
+
+/* Reject or cancel booking */
+
+.gs-bookings-page .gs-bk-danger {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.gs-bookings-page .gs-bk-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Keyboard accessibility */
+
+.gs-bookings-page .gs-bk-action:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-bookings-page .gs-bk-action {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   Empty Booking State
+========================================= */
+
+.gs-bookings-page .gs-bk-empty {
+    padding: 65px 25px;
+    text-align: center;
+}
+
+.gs-bookings-page .gs-bk-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    background: var(--bk-primary-light);
+    color: var(--bk-primary);
+    border-radius: 50%;
+    font-size: 38px;
+}
+
+.gs-bookings-page .gs-bk-empty h2 {
+    color: var(--bk-heading);
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.gs-bookings-page .gs-bk-empty p {
+    max-width: 440px;
+    margin: 0 auto 24px;
+    color: var(--bk-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   Individual Booking Status
+========================================= */
+
+.gs-bookings-page .gs-bk-status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+    margin-bottom: 28px;
+    background: var(--bk-white);
+    border: 1px solid var(--bk-border);
+    border-radius: 15px;
+}
+
+.gs-bookings-page .gs-bk-status-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gs-bookings-page .gs-bk-status-banner small {
+    display: block;
+    color: var(--bk-muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.gs-bookings-page .gs-bk-status-banner h2 {
+    color: var(--bk-heading);
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.gs-bookings-page .gs-bk-status-banner p {
+    color: var(--bk-muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Service Details
+========================================= */
+
+.gs-bookings-page .gs-bk-service-detail {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.gs-bookings-page .gs-bk-service-detail > img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   Booking Schedule
+========================================= */
+
+.gs-bookings-page .gs-bk-schedule-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: 100%;
+    padding: 18px;
+    background: var(--bk-background);
+    border: 1px solid var(--bk-border);
+    border-radius: 12px;
+}
+
+.gs-bookings-page .gs-bk-schedule-item i {
+    color: var(--bk-primary);
+    font-size: 23px;
+}
+
+.gs-bookings-page .gs-bk-schedule-item small {
+    color: var(--bk-muted);
+    font-size: 12px;
+}
+
+.gs-bookings-page .gs-bk-schedule-item strong {
+    color: var(--bk-heading);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   Pricing
+========================================= */
+
+.gs-bookings-page .gs-bk-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: var(--bk-background);
+    border: 1px solid var(--bk-border);
+    border-radius: 12px;
+}
+
+.gs-bookings-page .gs-bk-price span {
+    color: var(--bk-muted);
+    font-size: 14px;
+}
+
+.gs-bookings-page .gs-bk-price strong {
+    color: var(--bk-heading);
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.gs-bookings-page .gs-bk-bottom-actions {
+    margin-top: 28px;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .gs-bookings-page .gs-bk-summary {
+        position: static;
+    }
+
+    .gs-bookings-page .gs-bk-card {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .gs-bookings-page .gs-bk-card {
+        padding: 22px;
+    }
+
+    .gs-bookings-page .gs-bk-toolbar h2 {
+        font-size: 24px;
+    }
+
+    .gs-bookings-page .gs-bk-card-heading {
+        align-items: flex-start;
+    }
+
+    .gs-bookings-page .gs-bk-card-heading h2 {
+        font-size: 21px;
+    }
+
+    .gs-bookings-page .gs-bk-status-banner {
+        padding: 20px;
+    }
+
+    .gs-bookings-page .gs-bk-status-banner h2 {
+        font-size: 20px;
+    }
+
+    .gs-bookings-page .gs-bk-table-heading {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gs-bookings-page .gs-bk-card {
+        padding: 18px;
+    }
+
+    .gs-bookings-page .gs-bk-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gs-bookings-page .gs-bk-actions button {
+        width: 100%;
+    }
+
+    .gs-bookings-page .gs-bk-overview {
+        max-width: 100%;
+    }
+
+    .gs-bookings-page .gs-bk-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+    .gs-bookings-page .gs-bk-empty {
+        padding: 45px 18px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-bookings-page .gs-bk-action {
+        transition: none;
+    }
+
+}

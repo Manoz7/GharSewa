@@ -1,21 +1,55 @@
-from django.shortcuts import render, redirect
-from django.http import HttpResponse
-from django.http import HttpResponseRedirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse, HttpResponseRedirect
 
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import (
+    authenticate,
+    login,
+    logout,
+    update_session_auth_hash,
+)
+
 from django.contrib.auth.models import User
-
 from django.contrib.auth.decorators import login_required
-
-import json
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-
-
+from django.contrib.auth.password_validation import validate_password
 from django.contrib import messages
 
-from home.models import *
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.db import transaction, IntegrityError
+from django.db.models import Q
+from django.views.decorators.http import require_POST
 
+from functools import wraps
+from datetime import date
+
+from .models import (
+    Contact,
+    City,
+    Status,
+    Customer,
+    Service,
+    Service_Man,
+    Booking,
+    BookUpdate,
+)
+
+
+def admin_required(view_func):
+
+    @wraps(view_func)
+    @login_required(login_url='admin_login')
+    def wrapper(request, *args, **kwargs):
+
+        if not request.user.is_superuser:
+            messages.error(
+                request,
+                'You are not authorized to access this page.'
+            )
+            return redirect('error')
+
+        return view_func(request, *args, **kwargs)
+
+    return wrapper
 
 # Create your views here.
 def index(request):
@@ -24,17 +58,54 @@ def index(request):
 
 
 def error(request):
-    return render(request, 'error.html')
+    return render(request, 'error.html', status=403)
 
 
-def notification():
-    status = Status.objects.get(status='pending')
-    new = Service_Man.objects.filter(status=status)
-    count = 0
-    for i in new:
-        count += 1
-    d = {'count': count, 'new': new}
-    return d
+
+def notification(request=None):
+
+    # Restrict direct page access to administrators
+
+    if request is not None:
+
+        if not request.user.is_authenticated:
+            return redirect('admin_login')
+
+        if not request.user.is_superuser:
+            return redirect('error')
+
+    # Retrieve pending provider registrations
+
+    new = Service_Man.objects.filter(
+        status__status='pending'
+    ).select_related(
+        'user',
+        'service',
+        'city',
+        'status'
+    ).order_by(
+        '-date_joined',
+        '-id'
+    )
+
+    context = {
+        'count': new.count(),
+        'new': new,
+    }
+
+    # Internal usage by dashboard()
+
+    if request is None:
+        return context
+
+    # Dedicated notification page
+
+    return render(
+        request,
+        'notification.html',
+        context
+    )
+
 
 
 def about(request):
@@ -63,190 +134,446 @@ def contact(request):
 
 
 def handleLogin(request):
-    page = 'login'
+
     if request.user.is_authenticated:
-        messages.info(request, 'You are already logged in!!')
         return redirect('index')
 
     if request.method == 'POST':
-        username = request.POST.get('loginusername')
-        password = request.POST.get('loginpass')
 
-        user = authenticate(request, username=username, password=password)
-        sign=''
-        
-        
+        username = request.POST.get(
+            'loginusername', ''
+        ).strip().lower()
 
-        if user is not None:
-            
-            try:
-                sign = Customer.objects.get(user=user)
-            except:
-                pass
-                
-            if sign:
-                login(request, user)
-                messages.success(request, 'User login successfully!')
-                return redirect('index')
-            
-            
-            else:
-                stat = Status.objects.get(status = 'Accept')
-                ser = False
-                try:
-                    ser = Service_Man.objects.get(status= stat, user=user)
-                
-                except:
-                    pass
-                
-                if ser:
-                    login(request, user)
-                    messages.success(request, 'User login successfully!')
-                    
-                    return redirect('index')
-                
-                else:
-                    messages.error(request, 'Either your request is pending or you arenot a Member')
-                    return redirect('login')
-            
-            
-                
-        else:
+        password = request.POST.get('loginpass', '')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is None:
             messages.error(
-                request, 'Username and password does not match!! Please enter right credential!')
+                request,
+                'Invalid username or password.'
+            )
             return redirect('login')
 
-    context = {'page': page}
-    return render(request, 'login_register.html', context)
+        is_customer = Customer.objects.filter(
+            user=user
+        ).exists()
 
-def admin_login(request):
-    page = 'admin_login'
-    if request.user.is_authenticated:
-        messages.info(request, 'You are already logged in!!')
-        return redirect('index')
+        is_provider = Service_Man.objects.filter(
+            user=user,
+            status__status='Accept'
+        ).exists()
 
-    if request.method == 'POST':
-        username = request.POST.get('logusername')
-        password = request.POST.get('logpass')
+        if is_customer or is_provider:
 
-        user = authenticate(request, username=username, password=password)
-        
-        if user is not None:
-            
             login(request, user)
-            if user.is_staff:
-                request.session['uid']= request.POST['logusername']
-                return redirect('dashboard')
-            else:
-                return redirect('error')
-        
-        else:
-            messages.error(
-                request, 'Username and password does not match!! Please enter right credential!')
-            return redirect('login')
-    else:
-        context = {'page': page}
-        return render(request, 'login_register.html', context)
-        
 
+            messages.success(
+                request,
+                'You have successfully logged in.'
+            )
 
-def admin_register(request):
-    page = 'admin'
-    if request.user.is_authenticated:
-        return redirect('index')
+            return redirect('index')
 
-    if request.method == 'POST':
-        username = request.POST['admin_username']
-        email = request.POST['admin_email']
-        password1 = request.POST['pw1']
-        password2 = request.POST['pw2']
-        fname = request.POST['a_fname']
-        lname = request.POST['a_lname']
+        messages.error(
+            request,
+            'Your account is pending approval or is not authorized.'
+        )
 
-        # Create the admin user
-        user = User.objects.create_superuser(username=username.lower(
-        ), email=email, password=password1, first_name=fname, last_name=lname)
-        user.save()
-
-        messages.success(request, 'Your user account has been created!! Please Login!')
         return redirect('login')
 
-    context = {'page': page}
-    return render(request, 'login_register.html', context)
+    return render(
+        request,
+        'login_register.html',
+        {'page': 'login'}
+    )
 
+def admin_login(request):
+
+    if request.user.is_authenticated:
+
+        if request.user.is_superuser:
+            return redirect('dashboard')
+
+        return redirect('error')
+
+    if request.method == 'POST':
+
+        username = request.POST.get(
+            'logusername', ''
+        ).strip().lower()
+
+        password = request.POST.get('logpass', '')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is None:
+
+            messages.error(
+                request,
+                'Invalid administrator credentials.'
+            )
+
+            return redirect('admin_login')
+
+        if not user.is_superuser:
+
+            messages.error(
+                request,
+                'Administrator access is required.'
+            )
+
+            return redirect('admin_login')
+
+        login(request, user)
+
+        messages.success(
+            request,
+            'Welcome to GharSewa Administration.'
+        )
+
+        return redirect('dashboard')
+
+    return render(
+        request,
+        'login_register.html',
+        {'page': 'admin_login'}
+    )       
+
+
+@admin_required
+def admin_register(request):
+
+    if request.method == 'POST':
+
+        username = request.POST.get(
+            'admin_username', ''
+        ).strip().lower()
+
+        email = request.POST.get(
+            'admin_email', ''
+        ).strip()
+
+        password1 = request.POST.get('pw1', '')
+        password2 = request.POST.get('pw2', '')
+
+        fname = request.POST.get('a_fname', '').strip()
+        lname = request.POST.get('a_lname', '').strip()
+
+        if not username or not email:
+
+            messages.error(
+                request,
+                'Username and email are required.'
+            )
+
+        elif User.objects.filter(
+            username__iexact=username
+        ).exists():
+
+            messages.error(request, 'Username already exists.')
+
+        elif User.objects.filter(
+            email__iexact=email
+        ).exists():
+
+            messages.error(request, 'Email already exists.')
+
+        elif password1 != password2:
+
+            messages.error(request, 'Passwords do not match.')
+
+        else:
+
+            try:
+
+                validate_email(email)
+
+                candidate = User(
+                    username=username,
+                    email=email,
+                    first_name=fname,
+                    last_name=lname
+                )
+
+                validate_password(password1, candidate)
+
+                User.objects.create_superuser(
+                    username=username,
+                    email=email,
+                    password=password1,
+                    first_name=fname,
+                    last_name=lname
+                )
+
+                messages.success(
+                    request,
+                    'Administrator account created successfully.'
+                )
+
+                return redirect('dashboard')
+
+            except ValidationError as exc:
+
+                for message in exc.messages:
+                    messages.error(request, message)
+
+            except IntegrityError:
+
+                messages.error(
+                    request,
+                    'The administrator account could not be created.'
+                )
+
+    return render(
+        request,
+        'login_register.html',
+        {'page': 'admin'}
+    )
 
 def user_register(request):
-    page = 'user_register'
+
     if request.user.is_authenticated:
         return redirect('index')
 
     services = Service.objects.all()
-    city = City.objects.all()
+    cities = City.objects.all()
 
     if request.method == 'POST':
+
         data = request.POST
-        image = request.FILES.get('image')
-        cert = request.FILES.get('cert')
 
-        # Create the user
-        if User.objects.filter(username=data['user_username']).exists():
-            messages.error(request, 'Username Already Exists.')
+        username = data.get(
+            'user_username', ''
+        ).strip().lower()
 
-        elif User.objects.filter(email=data['user_email']).exists():
-            messages.error(request, 'Email Already Exists.')
-        
-        elif data['user_pass1'] != data['user_pass2']:
-            messages.error(request, 'Passwords donot match with each other!!')
-        
-        
-        else:
-            user = User.objects.create_user(username=data['user_username'].lower(), email=data['user_email'], password=data['user_pass1'], first_name=data['user_fname'], last_name=data['user_lname'])
-            user.save()
+        email = data.get('user_email', '').strip()
+        fname = data.get('user_fname', '').strip()
+        lname = data.get('user_lname', '').strip()
 
-            service = Service.objects.get(service_id=data['service'])
-            city = City.objects.get(id=data['city'])
+        password1 = data.get('user_pass1', '')
+        password2 = data.get('user_pass2', '')
 
-            stat = Status.objects.get(status='pending')
-            Service_Man.objects.create(
-                user=user, image=image, cert=cert, phone=data['user_phone'], address=data['user_address'], service=service, city=city, experience=data['exp'], status=stat)
-            messages.success(request, 'Your user account has been created!! Please Login!')
+        try:
+
+            validate_registration(
+                username,
+                email,
+                password1,
+                password2,
+                fname,
+                lname
+            )
+
+            service = Service.objects.filter(
+                pk=int(data.get('service', ''))
+            ).first()
+
+            city = City.objects.filter(
+                pk=int(data.get('city', ''))
+            ).first()
+
+            experience = int(data.get('exp') or 0)
+
+            if not service or not city:
+                raise ValidationError(
+                    'Select a valid service and work location.'
+                )
+
+            if experience < 0:
+                raise ValidationError(
+                    'Experience cannot be negative.'
+                )
+
+            status = Status.objects.filter(
+                status='pending'
+            ).first()
+
+            if status is None:
+                raise ValidationError(
+                    'Registration is temporarily unavailable.'
+                )
+
+            with transaction.atomic():
+
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password1,
+                    first_name=fname,
+                    last_name=lname
+                )
+
+                Service_Man.objects.create(
+                    user=user,
+                    image=request.FILES.get('image'),
+                    cert=request.FILES.get('cert'),
+                    phone=data.get('user_phone', ''),
+                    address=data.get('user_address', ''),
+                    service=service,
+                    city=city,
+                    experience=experience,
+                    status=status
+                )
+
+            messages.success(
+                request,
+                'Registration successful. Your account is pending approval.'
+            )
+
             return redirect('login')
 
-    context = {'page': page, 'services': services, 'city': city}
+        except ValidationError as exc:
+
+            for message in exc.messages:
+                messages.error(request, message)
+
+        except (ValueError, TypeError):
+
+            messages.error(
+                request,
+                'Please enter valid professional information.'
+            )
+
+        except IntegrityError:
+
+            messages.error(
+                request,
+                'Unable to create your account.'
+            )
+
+    context = {
+        'page': 'user_register',
+        'services': services,
+        'city': cities,
+    }
+
     return render(request, 'login_register.html', context)
 
-
 def customer_register(request):
-    page = 'customer_register'
+
     if request.user.is_authenticated:
         return redirect('index')
 
     if request.method == 'POST':
+
         data = request.POST
-        image = request.FILES.get('c_image')
 
-        # Create the user
-        if User.objects.filter(username=data['customer_username']).exists():
-            messages.error(request, 'Username Already Exists.')
+        username = data.get(
+            'customer_username', ''
+        ).strip().lower()
 
-        elif User.objects.filter(email=data['customer_email']).exists():
-            messages.error(request, 'Email Already Exists.')
+        email = data.get('customer_email', '').strip()
+        fname = data.get('customer_fname', '').strip()
+        lname = data.get('customer_lname', '').strip()
 
-        elif data['customer_pass1'] != data['customer_pass2']:
-            messages.error(request, 'Passwords donot match with each other!!')
-        
-        else:
-            customer = User.objects.create_user(
-                data['customer_username'].lower(), data['customer_email'], data['customer_pass1'], first_name=data['customer_fname'], last_name=data['customer_lname'])
-            customer.save()
+        password1 = data.get('customer_pass1', '')
+        password2 = data.get('customer_pass2', '')
 
-            Customer.objects.create(user=customer,  image=image,
-                                    phone=data['customer_phone'], address=data['customer_address'])
-            messages.success(request, 'Your user account has been created!! Please Login!')
+        try:
+
+            validate_registration(
+                username,
+                email,
+                password1,
+                password2,
+                fname,
+                lname
+            )
+
+            with transaction.atomic():
+
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password1,
+                    first_name=fname,
+                    last_name=lname
+                )
+
+                Customer.objects.create(
+                    user=user,
+                    image=request.FILES.get('c_image'),
+                    phone=data.get('customer_phone', ''),
+                    address=data.get('customer_address', '')
+                )
+
+            messages.success(
+                request,
+                'Account created successfully. Please log in.'
+            )
+
             return redirect('login')
 
-    context = {'page': page}
-    return render(request, 'login_register.html', context)
+        except ValidationError as exc:
+
+            for message in exc.messages:
+                messages.error(request, message)
+
+        except IntegrityError:
+
+            messages.error(
+                request,
+                'Unable to create your account.'
+            )
+
+    return render(
+        request,
+        'login_register.html',
+        {'page': 'customer_register'}
+    )
+
+def validate_registration(
+    username,
+    email,
+    password1,
+    password2,
+    first_name,
+    last_name
+):
+
+    if not all([
+        username,
+        email,
+        password1,
+        first_name,
+        last_name
+    ]):
+        raise ValidationError(
+            'Please complete all required account information.'
+        )
+
+    if User.objects.filter(
+        username__iexact=username
+    ).exists():
+        raise ValidationError('Username already exists.')
+
+    if User.objects.filter(
+        email__iexact=email
+    ).exists():
+        raise ValidationError('Email already exists.')
+
+    if password1 != password2:
+        raise ValidationError('Passwords do not match.')
+
+    validate_email(email)
+
+    candidate = User(
+        username=username,
+        email=email,
+        first_name=first_name,
+        last_name=last_name
+    )
+
+    validate_password(password1, candidate)
 
 
 @login_required(login_url='login')
@@ -260,17 +587,30 @@ def services(request):
     services = Service.objects.all()
     return render(request, 'services.html', {'services': services})
 
-
 def serviceView(request, myid):
-    messages.success(
-        request, 'What are you waiting for? --> Get your “To-Do” list ready and call us')
 
-    service = Service.objects.filter(service_id=myid)[0]
-    users = Service_Man.objects.filter(service=service)
+    service = get_object_or_404(Service, pk=myid)
 
-    context = {'service': service, 'users': users}
+    users = Service_Man.objects.filter(
+        service=service,
+        status__status='Accept'
+    ).select_related(
+        'user',
+        'city',
+        'service',
+        'status'
+    )
 
-    return render(request, 'service_view.html', context)
+    context = {
+        'service': service,
+        'users': users,
+    }
+
+    return render(
+        request,
+        'service_view.html',
+        context
+    )
 
 
 @login_required(login_url='login')
@@ -299,60 +639,122 @@ def addService(request):
 
 @login_required(login_url='login')
 def profile(request):
-    users = User.objects.get(id=request.user.id)
 
-    try:
-        page = False
-        profile = Customer.objects.get(user=users)
+    if request.user.is_superuser:
+        return redirect('admin_profile')
 
-    except:
-        page = True
-        profile = Service_Man.objects.get(user=users)
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
 
-    return render(request, 'profile.html', {'profile': profile, 'page': page})
+    if customer:
+
+        return render(
+            request,
+            'profile.html',
+            {
+                'profile': customer,
+                'page': False,
+            }
+        )
+
+    provider = Service_Man.objects.select_related(
+        'user',
+        'service',
+        'city',
+        'status'
+    ).filter(user=request.user).first()
+
+    if provider:
+
+        return render(
+            request,
+            'profile.html',
+            {
+                'profile': provider,
+                'page': True,
+            }
+        )
+
+    messages.error(request, 'Profile not found.')
+
+    return redirect('error')
 
 
 # @login_required(login_url='login')
+@admin_required
 def dashboard(request):
-    if not request.session.has_key('uid'):
-        messages.error(request, "Either you are not logged in or you are not authorized to access the page")
-        return redirect('admin_login')
-    
-    dic = notification()
-    services = Service.objects.all().count()
-    users = Service_Man.objects.all().count()
-    customers = Customer.objects.all().count()
 
-    status = Status.objects.get(status='pending')
-    new = Service_Man.objects.filter(status=status)
-    count=0
-    for i in new:
-        count+=1
-    
-    cus = Customer.objects.all()
-    ser = Service_Man.objects.all()
-    cat = Service.objects.all()
-    count1=0
-    count2=0
-    count3=0
-    for i in cus:
-        count1+=1
-    for i in ser:
-        count2+=1
-    for i in cat:
-        count3+=1
-        
-    context = {'count':dic['count'],'new':dic['new'], 'customer':count1, 'service_man':count2, 'service':count3, 'services': services, 'users': users, 'customers': customers}
-    return render(request,'admin/dashboard.html',context)
+    notifications = notification()
+
+    services = Service.objects.count()
+    customers = Customer.objects.count()
+    providers = Service_Man.objects.count()
+
+    context = {
+        'count': notifications['count'],
+        'new': notifications['new'],
+
+        'services': services,
+        'customers': customers,
+        'users': providers,
+
+        # Legacy template compatibility
+        'customer': customers,
+        'service_man': providers,
+        'service': services,
+    }
+
+    return render(
+        request,
+        'admin/dashboard.html',
+        context
+    )
 
 
-@login_required(login_url='login')
+@admin_required
 def allServices(request):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    services = Service.objects.all()
-    return render(request, 'admin/allservices.html', {'services': services})
+    services = Service.objects.all().order_by(
+        'service_name'
+    )
+
+    return render(
+        request,
+        'admin/allservices.html',
+        {'services': services}
+    )
+
+
+@admin_required
+def allUsers(request):
+
+    users = Service_Man.objects.select_related(
+        'user',
+        'service',
+        'city',
+        'status'
+    ).order_by('-status')
+
+    return render(
+        request,
+        'admin/allusers.html',
+        {'users': users}
+    )
+
+
+@admin_required
+def allCustomers(request):
+
+    customers = Customer.objects.select_related(
+        'user'
+    ).order_by('-date_joined')
+
+    return render(
+        request,
+        'admin/allcustomers.html',
+        {'customers': customers}
+    )
 
 
 @login_required(login_url='login')
@@ -380,115 +782,126 @@ def editServices(request, pid):
     return render(request, 'admin/edit_services.html', {'ser': ser})
 
 
-@login_required(login_url='login')
+@admin_required
+@require_POST
 def deleteService(request, myid):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    service = Service.objects.get(service_id=myid)
-    print(service.service_name)
-
+    service = get_object_or_404(Service, pk=myid)
     service.delete()
-    messages.success(request, 'Service Deleted!')
+
+    messages.success(request, 'Service deleted.')
+
     return redirect('allservices')
 
 
-@login_required(login_url='login')
-def allUsers(request):
-    if not request.user.is_staff:
-        return redirect('error')
-
-    users = Service_Man.objects.all().order_by('-status')
-    
-    return render(request, 'admin/allusers.html', {'users': users})
 
 
-@login_required(login_url='login')
+@admin_required
+@require_POST
 def deleteUser(request, myid):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    users = Service_Man.objects.get(id=myid)
-    user = User.objects.get(username=users)
+    provider = get_object_or_404(Service_Man, pk=myid)
 
-    # To delete Service Provider
-    users.delete()
+    with transaction.atomic():
 
-    # To delete user
-    user.delete()
-    messages.success(request, f'{user} Deleted')
+        if provider.user and not provider.user.is_staff:
+            provider.user.delete()
+        else:
+            provider.delete()
+
+    messages.success(request, 'Service provider deleted.')
+
     return redirect('allusers')
 
-@login_required(login_url='login')
+
+
+@admin_required
+@require_POST
 def acceptUser(request, myid):
-    user = Service_Man.objects.get(id=myid)
-    
-    stat = Status.objects.get(status='Accept')
 
-    user.status = stat
-    user.save()
+    status = get_object_or_404(
+        Status,
+        status='Accept'
+    )
+
+    updated = Service_Man.objects.filter(
+        pk=myid,
+        status__status='pending'
+    ).update(status=status)
+
+    if updated:
+
+        messages.success(
+            request,
+            'Service provider approved successfully.'
+        )
+
+    else:
+
+        messages.warning(
+            request,
+            'This application is no longer pending.'
+        )
+
+    if request.POST.get('source') == 'notification':
+        return redirect('notification')
+
     return redirect('allusers')
 
     
 
-@login_required(login_url='login')
-def allCustomers(request):
-    if not request.user.is_staff:
-        return redirect('error')
-
-    customers = Customer.objects.all()
-
-    return render(request, 'admin/allcustomers.html', {'customers': customers})
 
 
-@login_required(login_url='login')
+
+@admin_required
+@require_POST
 def deleteCustomer(request, myid):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    customer = Customer.objects.get(id=myid)
-    user = User.objects.get(username=customer)
+    customer = get_object_or_404(Customer, pk=myid)
 
-    # To delete user
-    user.delete()
-    # To delete customer
-    customer.delete()
+    with transaction.atomic():
 
-    messages.success(request, 'Customer Deleted!')
+        if customer.user and not customer.user.is_staff:
+            customer.user.delete()
+        else:
+            customer.delete()
+
+    messages.success(request, 'Customer deleted.')
+
     return redirect('allcustomers')
 
 
-@login_required(login_url='login')
+@admin_required
 def feedback(request):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    msg = Contact.objects.all()
+    msg = Contact.objects.all().order_by('-timeStamp')
 
-    return render(request, 'admin/feedback.html', {'msg': msg})
+    return render(
+        request,
+        'admin/feedback.html',
+        {'msg': msg}
+    )
 
-
-@login_required(login_url='login')
+@admin_required
+@require_POST
 def deleteFeedback(request, myid):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    msg = Contact.objects.get(sno=myid)
-    msg.delete()
-    
-    messages.success(request, 'Feedback deleted successfully!')
+    feedback_item = get_object_or_404(Contact, pk=myid)
+    feedback_item.delete()
+
+    messages.success(request, 'Feedback deleted.')
 
     return redirect('feedback')
 
 
-@login_required(login_url='login')
+@admin_required
 def adminProfile(request):
 
-    if request.user.is_staff:
-        user = request.user
-        profile = User.objects.get(username=user)
-        print(profile)
-    return render(request, 'admin/admin_profile.html', {'profile': profile})
+    return render(
+        request,
+        'admin/admin_profile.html',
+        {'profile': request.user}
+    )
 
 
 @login_required(login_url='login')
@@ -545,162 +958,420 @@ def changeAdminpass(request, pid):
 # Edit Profile
 @login_required(login_url='login')
 def edit_profile(request):
-    print(request.user)
 
-    u = User.objects.get(id=request.user.id)
+    u = request.user
 
-    try:
+    if u.is_superuser:
+        return redirect('admin_profile')
+
+    user = Customer.objects.filter(user=u).first()
+    page = False
+
+    if user is None:
+
+        user = Service_Man.objects.filter(user=u).first()
         page = True
-        user = Service_Man.objects.get(user=u)
 
-    except:
-        page = False
-        user = Customer.objects.get(user=u)
+    if user is None:
+        return redirect('error')
 
-    services = Service.objects.all()
-    city = City.objects.all()
+    context = {
+        'page': page,
+        'services': Service.objects.all(),
+        'city': City.objects.all(),
+        'user': user,
+    }
 
     if request.method == 'POST':
+
         data = request.POST
 
-        try:
-            image = request.FILES['image']
-            user.image = image
-            user.save()
-        except:
-            pass
+        username = data.get(
+            'username', ''
+        ).strip().lower()
+
+        email = data.get('email', '').strip()
 
         try:
-            user.experience = data['exp']
-            serv = Service.objects.get(service_id=data['service'])
-            ct = City.objects.get(id=data['city'])
-            user.service = serv
-            user.city = ct
-        except:
-            pass
 
-        user.address = data['address']
-        user.phone = data['phone']
-        u.username = data['username']
-        u.first_name = data['fname']
-        u.last_name = data['lname']
-        u.email = data['email']
+            if not username:
+                raise ValidationError('Username is required.')
 
-        u.save()
-        user.save()
-        messages.success(request, 'Profile Updated!!')
-        return redirect('profile')
+            validate_email(email)
 
-    context = {'page': page, 'services': services, 'city': city, 'user': user}
+            if User.objects.exclude(pk=u.pk).filter(
+                username__iexact=username
+            ).exists():
+
+                raise ValidationError(
+                    'Username already exists.'
+                )
+
+            if User.objects.exclude(pk=u.pk).filter(
+                email__iexact=email
+            ).exists():
+
+                raise ValidationError(
+                    'Email already exists.'
+                )
+
+            with transaction.atomic():
+
+                u.username = username
+                u.email = email
+                u.first_name = data.get('fname', '').strip()
+                u.last_name = data.get('lname', '').strip()
+
+                user.phone = data.get('phone', '')
+                user.address = data.get('address', '')
+
+                image = request.FILES.get('image')
+
+                if image:
+                    user.image = image
+
+                if page:
+
+                    experience = int(data.get('exp') or 0)
+
+                    if experience < 0:
+
+                        raise ValidationError(
+                            'Experience cannot be negative.'
+                        )
+
+                    user.experience = experience
+
+                    user.service = get_object_or_404(
+                        Service,
+                        pk=int(data.get('service', ''))
+                    )
+
+                    user.city = get_object_or_404(
+                        City,
+                        pk=int(data.get('city', ''))
+                    )
+
+                    certificate = request.FILES.get('cert')
+
+                    if certificate:
+                        user.cert = certificate
+
+                u.save()
+                user.save()
+
+            messages.success(
+                request,
+                'Profile updated successfully.'
+            )
+
+            return redirect('profile')
+
+        except ValidationError as exc:
+
+            for message in exc.messages:
+                messages.error(request, message)
+
+        except (ValueError, TypeError, IntegrityError):
+
+            messages.error(
+                request,
+                'Unable to update profile. Check your information.'
+            )
+
     return render(request, 'editprofile.html', context)
 
 
 # Customer Booking
 @login_required(login_url='login')
 def customerBooking(request, pid):
-    if not request.user.is_authenticated:
-        return redirect('login')
 
-    try:
-        customer = Customer.objects.get(user=request.user)
-    except:
-        messages.error(request, 'You must be customer to book a service!!')
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
+
+    if customer is None:
+
+        messages.error(
+            request,
+            'Only customers can book services.'
+        )
+
         return redirect('services')
 
-    u = User.objects.get(id=pid)
-    serv = Service_Man.objects.get(user=u)
+    serv = get_object_or_404(
+        Service_Man.objects.select_related(
+            'user',
+            'service',
+            'city'
+        ),
+        user_id=pid,
+        status__status='Accept'
+    )
 
     if request.method == 'POST':
-        data = request.POST
-        status = Status.objects.get(status="pending")
-        book = Booking.objects.create(status=status, user=serv, customer=customer,
-                                      book_date=data['date'], book_days=data['day'], book_hours=data['hour'])
-        print(book)
-        return redirect('booking_details')
 
-    return render(request, 'booking.html', {'serv': serv, 'customer': customer})
+        try:
+
+            booking_date = date.fromisoformat(
+                request.POST.get('date', '')
+            )
+
+            booking_days = request.POST.get('day', '').strip()
+            booking_hours = request.POST.get('hour', '').strip()
+
+            if booking_date < date.today():
+
+                raise ValidationError(
+                    'Booking date cannot be in the past.'
+                )
+
+            if not booking_days or not booking_hours:
+
+                raise ValidationError(
+                    'Please complete the booking information.'
+                )
+
+            status = get_object_or_404(
+                Status,
+                status='pending'
+            )
+
+            Booking.objects.create(
+                status=status,
+                user=serv,
+                customer=customer,
+                book_date=booking_date,
+                book_days=booking_days,
+                book_hours=booking_hours
+            )
+
+            messages.success(
+                request,
+                'Your booking request has been submitted.'
+            )
+
+            return redirect('booking_details')
+
+        except ValueError:
+
+            messages.error(
+                request,
+                'Please select a valid booking date.'
+            )
+
+        except ValidationError as exc:
+
+            for message in exc.messages:
+                messages.error(request, message)
+
+    return render(
+        request,
+        'booking.html',
+        {
+            'serv': serv,
+            'customer': customer,
+        }
+    )
 
 # Customer Booking Details
-
-
 @login_required(login_url='login')
 def bookingDetails(request):
-    page = True
-    user = User.objects.get(id=request.user.id)
-    try:
-        customer = Customer.objects.get(user=user)
-        books = Booking.objects.filter(
-            customer=customer).order_by('-book_date')
 
-    except:
-        return redirect('user_booking')
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
 
-    context = {'books': books, 'page': page}
-    return render(request, 'booking_details.html', context)
+    if customer is None:
+
+        if Service_Man.objects.filter(
+            user=request.user
+        ).exists():
+
+            return redirect('user_booking')
+
+        return redirect('error')
+
+    books = Booking.objects.filter(
+        customer=customer
+    ).select_related(
+        'customer__user',
+        'user__user',
+        'user__service',
+        'status'
+    ).order_by('-book_date')
+
+    return render(
+        request,
+        'booking_details.html',
+        {
+            'books': books,
+            'page': True,
+        }
+    )
+
+
 
 
 # Customer Cancellation View
+
 @login_required(login_url='login')
+@require_POST
 def cancelBooking(request, pid):
-    ser = Booking.objects.get(id=pid)
-    ser.delete()
+
+    deleted, _ = Booking.objects.filter(
+        pk=pid,
+        customer__user=request.user
+    ).exclude(
+        status__status='Accept'
+    ).delete()
+
+    if not deleted:
+        messages.error(
+            request,
+            'This booking cannot be cancelled.'
+        )
+    else:
+        messages.success(
+            request,
+            'Booking cancelled successfully.'
+        )
+
     return redirect('booking_details')
 
-# Service Provider Cancelling Booking
+
 
 
 @login_required(login_url='login')
+@require_POST
 def spcancelBooking(request, pid):
-    ser = Booking.objects.get(id=pid)
-    sta = Status.objects.get(status='Reject')
-    ser.status = sta
-    ser.save()
-    return redirect('booking_details')
+
+    status = get_object_or_404(
+        Status,
+        status='Reject'
+    )
+
+    updated = Booking.objects.filter(
+        pk=pid,
+        user__user=request.user,
+        status__status='pending'
+    ).update(status=status)
+
+    if updated:
+        messages.success(request, 'Booking rejected.')
+    else:
+        messages.error(
+            request,
+            'This booking cannot be rejected.'
+        )
+
+    return redirect('user_booking')
+
 
 
 # Service Provider Details
 @login_required(login_url='login')
 def bookingStatus(request, pid):
-    book = Booking.objects.get(id=pid)
-    
-    return render(request, 'booking_status.html', {'book': book})
+
+    books = Booking.objects.select_related(
+        'customer__user',
+        'user__user',
+        'user__service',
+        'status'
+    )
+
+    if not request.user.is_superuser:
+
+        books = books.filter(
+            Q(customer__user=request.user)
+            |
+            Q(user__user=request.user)
+        )
+
+    book = get_object_or_404(books, pk=pid)
+
+    return render(
+        request,
+        'booking_status.html',
+        {'book': book}
+    )
 
 
 # Service Provider Booking Details
 @login_required(login_url='login')
 def userBooking(request):
-    page = False
-    user = User.objects.get(id=request.user.id)
-    try:
-        serv = Service_Man.objects.get(user=user)
-        books = Booking.objects.filter(user=serv)
 
-    except:
-        return redirect('user_booking')
+    provider = Service_Man.objects.filter(
+        user=request.user
+    ).first()
 
-    context = {'books': books, 'page': page}
-    return render(request, 'booking_details.html', context)
+    if provider is None:
+        return redirect('error')
 
+    books = Booking.objects.filter(
+        user=provider
+    ).select_related(
+        'customer__user',
+        'user__user',
+        'user__service',
+        'status'
+    ).order_by('-book_date')
+
+    return render(
+        request,
+        'booking_details.html',
+        {
+            'books': books,
+            'page': False,
+        }
+    )
 # Booking Confirm View
 
 
 @login_required(login_url='login')
+@require_POST
 def accept_confirmation(request, pid):
-    ser = Booking.objects.get(id=pid)
-    sta = Status.objects.get(status='Accept')
-    ser.status = sta
-    ser.save()
-    return redirect('booking_details')
+
+    status = get_object_or_404(
+        Status,
+        status='Accept'
+    )
+
+    updated = Booking.objects.filter(
+        pk=pid,
+        user__user=request.user,
+        status__status='pending'
+    ).update(status=status)
+
+    if updated:
+        messages.success(
+            request,
+            'Booking confirmed successfully.'
+        )
+    else:
+        messages.error(
+            request,
+            'This booking cannot be confirmed.'
+        )
+
+    return redirect('user_booking')
 
 
-
-@login_required(login_url='login')
+@admin_required
 def adminBooking(request):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    books = Booking.objects.all()
-    return render(request, 'admin/admin_booking.html', {'books': books})
+    books = Booking.objects.select_related(
+        'customer__user',
+        'user__user',
+        'user__service',
+        'status'
+    ).order_by('-book_date')
+
+    return render(
+        request,
+        'admin/admin_booking.html',
+        {'books': books}
+    )
 
 
 @login_required(login_url='login')
@@ -725,55 +1396,106 @@ def adminCity(request):
     return render(request, 'admin/city_list.html', {'cities': cities})
 
 
-@login_required(login_url='login')
+@admin_required
+@require_POST
 def deleteCity(request, pid):
-    if not request.user.is_staff:
-        return redirect('error')
 
-    city = City.objects.get(id=pid)
+    city = get_object_or_404(City, pk=pid)
+    city_name = city.city
+
     city.delete()
-    messages.success(request, f'{city} Deleted successfully')
+
+    messages.success(
+        request,
+        f'{city_name} deleted successfully.'
+    )
+
     return redirect('city_list')
 
 
 def search(request):
-    page = True
-    query = request.GET.get('search')
 
-    if len(query) > 78:
+    query = request.GET.get('search', '').strip()
+
+    if not query or len(query) > 78:
+
         service = Service.objects.none()
 
     else:
-        allServiceTitle = Service.objects.filter(service_name__icontains=query)
-        allServicedesc = Service.objects.filter(service_desc__icontains=query)
-        service = allServiceTitle.union(allServicedesc)
 
-    context = {'service': service, 'query': query, 'page': page}
+        service = Service.objects.filter(
+            Q(service_name__icontains=query)
+            |
+            Q(service_desc__icontains=query)
+        ).order_by('service_name')
+
+    context = {
+        'service': service,
+        'query': query,
+        'page': True,
+    }
+
     return render(request, 'search.html', context)
 
 
 def searchProvider(request):
-    page = False
-    city = City.objects.all()
-    service = Service.objects.all()
+
+    context = {
+        'page': False,
+        'city': City.objects.all(),
+        'service': Service.objects.all(),
+    }
 
     if request.method == 'POST':
-        city = request.POST.get('city')
-        service = request.POST.get('service')
-        
-        users = Service_Man.objects.filter(city=city, service=service)
-        
-        serv = Service.objects.get(service_id=service) #To get the service name
-        ct = City.objects.get(id=city) #To get the location
-        
-        context = {'ct': ct, 'serv': serv,
-                   'users': users, 'page': page}
-        return render(request, 'search.html', context)
 
-    context = {'city': city, 'service': service, 'page': page}
+        try:
+
+            city_id = int(request.POST.get('city', ''))
+            service_id = int(request.POST.get('service', ''))
+
+        except (ValueError, TypeError):
+
+            messages.error(
+                request,
+                'Please select a service and location.'
+            )
+
+            return render(
+                request,
+                'search_sp.html',
+                context
+            )
+
+        city = get_object_or_404(City, pk=city_id)
+
+        service = get_object_or_404(
+            Service,
+            pk=service_id
+        )
+
+        users = Service_Man.objects.filter(
+            city=city,
+            service=service,
+            status__status='Accept'
+        ).select_related(
+            'user',
+            'city',
+            'service',
+            'status'
+        )
+
+        return render(
+            request,
+            'search.html',
+            {
+                'ct': city,
+                'serv': service,
+                'users': users,
+                'page': False,
+            }
+        )
+
     return render(request, 'search_sp.html', context)
-
-
 
 @login_required(login_url='login')
 def user_profile(request):
@@ -810,20 +1532,28 @@ def user_profile(request):
         return HttpResponse('Error')
 
 
-@login_required(login_url='login')
+@admin_required
 def admin_home(request):
-    if request.user.is_staff:
-        services = Service.objects.all()
-        users = Service_Man.objects.all()
-        customers = Customer.objects.all()
 
-        total_services = services.count()
-        total_users = users.count()
-        total_customers = customers.count()
+    services = Service.objects.all()
 
-        context = {'services': services, 'users': users, 'customers': customers,
-                   'total_services': total_services, 'total_users': total_users, 'total_customers': total_customers}
+    users = Service_Man.objects.select_related(
+        'user',
+        'service',
+        'city',
+        'status'
+    )
 
-        return render(request, 'admin_home.html', context)
-    else:
-        return redirect('error')
+    customers = Customer.objects.select_related('user')
+
+    context = {
+        'services': services,
+        'users': users,
+        'customers': customers,
+
+        'total_services': services.count(),
+        'total_users': users.count(),
+        'total_customers': customers.count(),
+    }
+
+    return render(request, 'admin_home.html', context)
