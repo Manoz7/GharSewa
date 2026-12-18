@@ -1,8 +1,73 @@
+
 {% if messages %}
-{% for message in messages%}
-<div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
-    <strong>GharSewa says :- </strong> {{message}}.
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+<div class="gs-messages container py-3" aria-live="polite">
+
+    {% for message in messages %}
+
+    <div class="alert {% if message.level == 40 %}alert-danger{% elif message.level == 30 %}alert-warning{% elif message.level == 25 %}alert-success{% else %}alert-info{% endif %} alert-dismissible fade show shadow-sm rounded-3 mb-2"
+         role="alert">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- Message Icon -->
+
+            <div class="fs-5 flex-shrink-0">
+
+                {% if message.level == 40 %}
+
+                <i class="bi bi-exclamation-circle-fill"></i>
+
+                {% elif message.level == 30 %}
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                {% elif message.level == 25 %}
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                {% else %}
+
+                <i class="bi bi-info-circle-fill"></i>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Message Content -->
+
+            <div>
+
+                <strong class="d-block">
+
+                    {% if message.level == 40 %}
+                    Something went wrong
+                    {% elif message.level == 30 %}
+                    Attention required
+                    {% elif message.level == 25 %}
+                    Success
+                    {% else %}
+                    Information
+                    {% endif %}
+
+                </strong>
+
+                <span>{{ message }}</span>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Dismiss message">
+        </button>
+
+    </div>
+
+    {% endfor %}
+
 </div>
-{% endfor %}
+
 {% endif %}

@@ -1,63 +1,184 @@
+
 {% extends 'base.html' %}
 {% load static %}
-{% block title %} Services {% endblock title %}
+
+{% block title %}Services{% endblock title %}
+
 {% block css %}
-<style>
-    .image-thumbnail {
-        display: block;
-        height: 26vh;
-
-    }
-
-    .card-row {
-        justify-content: flex-start;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
 {% endblock css %}
 
 {% block body %}
 
+<div class="gs-services-page">
 
-<div class="container-fluid">
-    <div class="service-header">
+    <!-- Page Header -->
+    <section class="gs-page-hero">
+        <div class="container">
 
-        <div class="service-header-content">
+            <nav class="gs-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>Services</span>
+            </nav>
 
-            <h1>Ghar Sewa</h1>
-            <h4>Your all-in-one home maintenance professionals</h4>
+            <span class="gs-page-label">
+                <i class="bi bi-tools"></i>
+                OUR SERVICES
+            </span>
+
+            <h1>Expert services.<br>Right at your doorstep.</h1>
+
+            <p>
+                Discover professional home maintenance services
+                designed to make your everyday life easier.
+            </p>
+
+            <form action="/search" method="GET"
+                  class="gs-catalog-search">
+
+                <i class="bi bi-search"></i>
+
+                <input type="search"
+                       name="search"
+                       placeholder="What service are you looking for?"
+                       aria-label="Search services"
+                       required>
+
+                <button type="submit" class="gs-action-btn">
+                    Search
+                </button>
+
+            </form>
 
         </div>
-    </div>
+    </section>
 
-    <div class="my-2">
-        <div class="row">
-            <div class="col-md-10">
-                <h1 class="text-center serv">Services offered: </h1>
+
+    <!-- Services Catalog -->
+    <section class="gs-page-section">
+        <div class="container">
+
+            <div class="gs-catalog-heading">
+
+                <div>
+                    <span class="gs-page-label">
+                        EXPLORE SERVICES
+                    </span>
+
+                    <h2>Find the service you need</h2>
+
+                    <p>
+                        Browse our available home service categories.
+                    </p>
+                </div>
+
+                <span class="gs-count-badge">
+                    {{ services|length }} Services
+                </span>
 
             </div>
 
-        </div>
-    </div>
-    <div class="main-box container">
-        <div class="row card-row">
+            <div class="row g-4">
 
-            {% for i in services %}
-            <div class=" col-lg-3 col-md-4 col-sm-12">
+                {% for i in services %}
 
-                <div class="card my-2">
-                    <img class="card-img-top image-thumbnail w-75 m-auto" src="/media/{{i.image}}" alt="Services"
-                        style="height: 200px;">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">{{i.service_name}}</h5>
-                        <p class="card-text">{{i.service_desc|truncatechars:80}}</p>
-                        <a href="/services/{{i.service_id}}" class="btn btn-primary">Quick View</a>
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+
+                    <article class="gs-catalog-card">
+
+                        <div class="gs-catalog-image">
+
+                            {% if i.image %}
+                            <img src="{{ i.image.url }}"
+                                 alt="{{ i.service_name }}"
+                                 loading="lazy">
+                            {% else %}
+                            <i class="bi bi-tools"></i>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="gs-catalog-body">
+
+                            <h3>{{ i.service_name }}</h3>
+
+                            <p>
+                                {{ i.service_desc|truncatechars:110 }}
+                            </p>
+
+                            <a href="/services/{{ i.service_id }}"
+                               class="gs-action-btn">
+
+                                View Service
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                {% empty %}
+
+                <div class="col-12">
+
+                    <div class="gs-page-empty">
+
+                        <i class="bi bi-tools"></i>
+
+                        <h3>No services available</h3>
+
+                        <p>
+                            Please check back later for available
+                            home services.
+                        </p>
+
+                        <a href="/" class="gs-action-btn">
+                            Return Home
+                        </a>
 
                     </div>
+
                 </div>
+
+                {% endfor %}
+
             </div>
-            {% endfor %}
 
         </div>
+    </section>
 
-    </div>
-    {% endblock body %}
+
+    <!-- Contact CTA -->
+    <section class="gs-page-section pt-0">
+        <div class="container">
+
+            <div class="gs-service-cta">
+
+                <div>
+                    <h2>Can't find what you're looking for?</h2>
+
+                    <p>
+                        Contact us and let us know how we can help.
+                    </p>
+                </div>
+
+                <a href="{% url 'contact' %}"
+                   class="gs-action-white">
+
+                    Contact Us
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock body %}

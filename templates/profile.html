@@ -1,146 +1,490 @@
+
 {% extends 'base.html' %}
 {% load static %}
-{% block title %} User Profile {% endblock title %}
+
+{% block title %}My Profile{% endblock title %}
+
 {% block css %}
-<style>
-    /* .container{
-        min-height: 80vh;
-    }
-    */
-    
-    .image-thumbnail {
-        display: block;
-        max-width: 200px;
-        max-height: 200px;
-    }
-
-    .card {
-        width: 90%;
-    }
-
-    a {
-        text-decoration: none;
-        color: black;
-    }
-
-    a:hover {
-        color: black;
-    }
-
-    .profile-box {
-        border: 1px solid grey;
-        border-radius: 2%;
-    }
-
-    .profile-box h2 {
-        font-weight: bold;
-        font-family: 'Monotype Corsiva';
-        color: #E6120E;
-        text-align: center;
-
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
 {% endblock css %}
 
 {% block body %}
 
+<div class="gs-profile-page">
 
-<div class="container profile-box w-50 my-3">
-    <h2>My Profile</h2>
-    <hr>
+    <!-- Page Header -->
 
-    <div align=" left" class="container-fluid" style="width:80%;margin-bottom:5%">
-        <div class="row justify-content-center">
-            
-                <img src="{{profile.image.url}}" style="width:150px;height:100px"></img>
-        </div>
-        <hr>
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Full Name:</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.user.first_name}} {{profile.user.last_name}}
-            </div>
-        </div>
-        <hr>
+    <section class="gs-profile-hero">
+        <div class="container">
 
-        
+            <nav class="gs-profile-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>My Profile</span>
+            </nav>
 
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Email Id :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.user.email}}
-            </div>
-        </div>
-        <hr>
+            <span class="gs-profile-label">
+                <i class="bi bi-person-circle"></i>
+                MY ACCOUNT
+            </span>
 
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Contact :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.phone}}
-            </div>
-        </div>
-        <hr>
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Address :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.address}}
-            </div>
-        </div>
-        <hr>
-        {% if page %}
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Service :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.service.service_name}}
-            </div>
-        </div>
-        <hr>
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Work Location :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.city.city}}
-            </div>
-        </div>
-        <hr>
+            <h1>My profile.</h1>
 
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Work Experience :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                {{profile.experience}} years
-            </div>
+            <p>
+                View your personal information and manage
+                your GharSewa account.
+            </p>
+
         </div>
-        <hr>
-        <div class="row">
-            <div class="col-md-6 div2">
-                <strong>Training Certificate :</strong>
-            </div>
-            <div class="col-md-6 div1">
-                <img src="{{profile.cert.url}}" style="width:150px;height:100px"></img>
+    </section>
+
+
+    <!-- Profile Content -->
+
+    <section class="gs-profile-section">
+        <div class="container">
+
+            <div class="row g-4 align-items-start">
+
+                <!-- Profile Overview -->
+
+                <div class="col-lg-4">
+
+                    <aside class="gs-profile-card gs-profile-overview">
+
+                        <div class="gs-profile-avatar">
+
+                            {% if profile.image %}
+
+                            <img src="{{ profile.image.url }}"
+                                 alt="{{ profile.user.first_name }}">
+
+                            {% else %}
+
+                            <i class="bi bi-person"></i>
+
+                            {% endif %}
+
+                        </div>
+
+                        <h2>
+                            {{ profile.user.first_name }}
+                            {{ profile.user.last_name }}
+                        </h2>
+
+                        <p class="gs-profile-username">
+                            @{{ profile.user.username }}
+                        </p>
+
+                        {% if page %}
+
+                        <span class="gs-profile-role">
+
+                            <i class="bi bi-briefcase"></i>
+
+                            Service Professional
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="gs-profile-role">
+
+                            <i class="bi bi-person"></i>
+
+                            Customer
+
+                        </span>
+
+                        {% endif %}
+
+                        <hr class="gs-profile-divider">
+
+                        <div class="gs-profile-navigation">
+
+                            <a href="{% url 'profile' %}"
+                               class="gs-profile-nav-link active"
+                               aria-current="page">
+
+                                <i class="bi bi-person-circle"></i>
+
+                                <span>My Profile</span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a href="{% url 'editprofile' %}"
+                               class="gs-profile-nav-link">
+
+                                <i class="bi bi-pencil-square"></i>
+
+                                <span>Edit Profile</span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a href="{% url 'booking_details' %}"
+                               class="gs-profile-nav-link">
+
+                                <i class="bi bi-calendar-check"></i>
+
+                                <span>
+                                    {% if page %}
+                                        Manage Bookings
+                                    {% else %}
+                                        My Bookings
+                                    {% endif %}
+                                </span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a href="{% url 'logout' %}"
+                               class="gs-profile-nav-link gs-profile-logout">
+
+                                <i class="bi bi-box-arrow-right"></i>
+
+                                <span>Sign Out</span>
+
+                            </a>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+
+                <!-- Profile Information -->
+
+                <div class="col-lg-8">
+
+                    <!-- Personal Information -->
+
+                    <div class="gs-profile-card">
+
+                        <div class="gs-profile-card-header">
+
+                            <div class="gs-profile-heading">
+
+                                <div class="gs-profile-icon">
+                                    <i class="bi bi-person-vcard"></i>
+                                </div>
+
+                                <div>
+
+                                    <h2>Personal information</h2>
+
+                                    <p>
+                                        Your account and contact details.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <a href="{% url 'editprofile' %}"
+                               class="gs-profile-btn-outline">
+
+                                <i class="bi bi-pencil"></i>
+
+                                Edit Profile
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="gs-profile-info-grid">
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-person"></i>
+
+                                <div>
+
+                                    <small>Full Name</small>
+
+                                    <strong>
+                                        {{ profile.user.first_name }}
+                                        {{ profile.user.last_name }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-at"></i>
+
+                                <div>
+
+                                    <small>Username</small>
+
+                                    <strong>
+                                        {{ profile.user.username }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <div>
+
+                                    <small>Email Address</small>
+
+                                    <strong>
+                                        {{ profile.user.email|default:"Not provided" }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <div>
+
+                                    <small>Phone Number</small>
+
+                                    <strong>
+                                        {{ profile.phone|default:"Not provided" }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-info-item gs-profile-full-width">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                <div>
+
+                                    <small>Address</small>
+
+                                    <strong>
+                                        {{ profile.address|default:"Not provided" }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if page %}
+
+                    <!-- Professional Information -->
+
+                    <div class="gs-profile-card mt-4">
+
+                        <div class="gs-profile-card-header">
+
+                            <div class="gs-profile-heading">
+
+                                <div class="gs-profile-icon">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+
+                                <div>
+
+                                    <h2>Professional information</h2>
+
+                                    <p>
+                                        Your service expertise and
+                                        professional qualifications.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gs-profile-info-grid">
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-tools"></i>
+
+                                <div>
+
+                                    <small>Service Category</small>
+
+                                    <strong>
+                                        {{ profile.service.service_name }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-geo"></i>
+
+                                <div>
+
+                                    <small>Work Location</small>
+
+                                    <strong>
+                                        {{ profile.city.city }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-profile-info-item">
+
+                                <i class="bi bi-award"></i>
+
+                                <div>
+
+                                    <small>Work Experience</small>
+
+                                    <strong>
+                                        {{ profile.experience }} years
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="gs-profile-divider">
+
+
+                        <!-- Training Certificate -->
+
+                        <h3 class="gs-profile-subheading">
+
+                            <i class="bi bi-patch-check"></i>
+
+                            Training Certificate
+
+                        </h3>
+
+                        {% if profile.cert %}
+
+                        <div class="gs-profile-certificate">
+
+                            <img src="{{ profile.cert.url }}"
+                                 alt="Professional training certificate"
+                                 loading="lazy">
+
+                            <div>
+
+                                <h4>Professional certificate</h4>
+
+                                <p>
+                                    Your uploaded training document.
+                                </p>
+
+                                <a href="{{ profile.cert.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="gs-profile-btn-outline">
+
+                                    <i class="bi bi-box-arrow-up-right"></i>
+
+                                    View Certificate
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="gs-profile-notice">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <p>
+                                No training certificate has been uploaded.
+                                You can add one by editing your profile.
+                            </p>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Account Activity -->
+
+                    <div class="gs-profile-card mt-4">
+
+                        <div class="gs-profile-heading">
+
+                            <div class="gs-profile-icon">
+                                <i class="bi bi-calendar2-check"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Booking activity</h2>
+
+                                <p>
+                                    {% if page %}
+                                        Review and manage customer requests.
+                                    {% else %}
+                                        Track your service requests and bookings.
+                                    {% endif %}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gs-profile-actions">
+
+                            <a href="{% url 'booking_details' %}"
+                               class="gs-profile-btn">
+
+                                <i class="bi bi-calendar-check"></i>
+
+                                {% if page %}
+                                    Manage Bookings
+                                {% else %}
+                                    View My Bookings
+                                {% endif %}
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
-        </div>
-        <hr>
 
-        
-        {% endif %}
-       
-        <a href="{% url 'editprofile' %}" class="btn btn-outline-primary">Edit Profile</a>
+        </div>
+    </section>
+
 </div>
-</div>
-
 
 {% endblock body %}

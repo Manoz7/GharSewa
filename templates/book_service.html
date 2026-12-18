@@ -1,72 +1,389 @@
+
 {% extends 'base.html' %}
 {% load static %}
-{% block title %} Book Service {% endblock title %}
-{% block css %}
 
+{% block title %}Book Service{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
 {% endblock css %}
 
 {% block body %}
 
-<div class="container m-auto my-3">
-    <div>
+<div class="gs-services-page">
 
-        <ul class="list-group">
-            <li class="list-group-item active" aria-current="true">Service To Be Booked</li>
-            <h3 class="list-group-item text-center">{{service.service_name}}</h3>
+    <!-- Booking Header -->
+    <section class="gs-page-hero gs-booking-hero">
 
-        </ul>
-    </div>
-    <div class="my-5 m-auto w-75">
-        <h3>Please Fill Up the Form:</h3>
+        <div class="container">
 
-        <form action="/book_service/" method="POST">
-            {% csrf_token %}
-            <input type="hidden" name="itemsJson" id="itemsJson">
+            <nav class="gs-breadcrumb" aria-label="Breadcrumb">
 
-            <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" name="name" id="name" class="form-control" placeholder="Your Name">
+                <a href="/">Home</a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <a href="/services">Services</a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span>Booking</span>
+
+            </nav>
+
+            <span class="gs-page-label">
+                <i class="bi bi-calendar-check"></i>
+                SERVICE BOOKING
+            </span>
+
+            <h1>Book your service</h1>
+
+            <p>
+                Provide your details to submit a service request.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Booking Content -->
+    <section class="gs-page-section">
+
+        <div class="container">
+
+            {% if thank %}
+
+            <div class="gs-booking-success" role="status">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <div>
+
+                    <h3>Thank you for your booking!</h3>
+
+                    <p>
+                        Your booking reference is
+                        <strong>{{ id }}</strong>.
+                        Keep this reference for tracking your service.
+                    </p>
+
+                </div>
+
             </div>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" name="email" id="email" class="form-control" placeholder="Your E-mail">
-            </div>
-            <div class="form-group my-2">
-                <label>Address</label>
-                <input type="text" name="address" class="form-control" id="address" placeholder="Your Address">
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" name="phone" id="phone" class="form-control" placeholder="Your Phone Number">
-            </div>
-            <div class="form-group">
-                <label>Your Issue:</label>
-                <textarea name="message" id="message" cols="30" class="form-control" rows="5" placeholder="Explain your Issue here: "></textarea>
-            </div>
-            <div class="form-group my-2">
 
-                <button type="submit" class="btn btn-primary">Book Now</button>
-                <button type="reset" class="btn btn-primary">Reset</button>
+            {% endif %}
+
+            <div class="row g-4 align-items-start">
+
+                <!-- Booking Form -->
+                <div class="col-lg-8">
+
+                    <div class="gs-booking-card">
+
+                        <div class="gs-booking-card-header">
+
+                            <div class="gs-booking-icon">
+                                <i class="bi bi-person-lines-fill"></i>
+                            </div>
+
+                            <div>
+                                <h2>Booking information</h2>
+
+                                <p>
+                                    Tell us about yourself and
+                                    the service you need.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <form action="/book_service/" method="POST">
+
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                   name="itemsJson"
+                                   id="itemsJson">
+
+                            <div class="row g-4">
+
+                                <!-- Full Name -->
+                                <div class="col-md-6">
+
+                                    <label for="name"
+                                           class="gs-form-label">
+
+                                        Full Name
+
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-person"></i>
+
+                                        <input type="text"
+                                               name="name"
+                                               id="name"
+                                               class="form-control"
+                                               placeholder="Enter your full name"
+                                               autocomplete="name">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Email -->
+                                <div class="col-md-6">
+
+                                    <label for="email"
+                                           class="gs-form-label">
+
+                                        Email Address
+
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-envelope"></i>
+
+                                        <input type="email"
+                                               name="email"
+                                               id="email"
+                                               class="form-control"
+                                               placeholder="Enter your email"
+                                               autocomplete="email">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Address -->
+                                <div class="col-12">
+
+                                    <label for="address"
+                                           class="gs-form-label">
+
+                                        Service Address
+
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-geo-alt"></i>
+
+                                        <input type="text"
+                                               name="address"
+                                               id="address"
+                                               class="form-control"
+                                               placeholder="Enter your address"
+                                               autocomplete="street-address">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Phone -->
+                                <div class="col-12">
+
+                                    <label for="phone"
+                                           class="gs-form-label">
+
+                                        Phone Number
+
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-telephone"></i>
+
+                                        <input type="tel"
+                                               name="phone"
+                                               id="phone"
+                                               class="form-control"
+                                               placeholder="Enter your phone number"
+                                               autocomplete="tel">
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Issue Description -->
+                                <div class="col-12">
+
+                                    <label for="message"
+                                           class="gs-form-label">
+
+                                        Describe Your Issue
+
+                                    </label>
+
+                                    <textarea name="message"
+                                              id="message"
+                                              class="form-control gs-form-textarea"
+                                              rows="5"
+                                              placeholder="Tell us what you need help with..."></textarea>
+
+                                    <small class="gs-form-help">
+
+                                        Provide relevant details about
+                                        the issue or service required.
+
+                                    </small>
+
+                                </div>
+
+
+                                <!-- Form Actions -->
+                                <div class="col-12">
+
+                                    <div class="gs-booking-actions">
+
+                                        <button type="submit"
+                                                class="gs-action-btn">
+
+                                            <i class="bi bi-calendar-check"></i>
+
+                                            Book Now
+
+                                            <i class="bi bi-arrow-right"></i>
+
+                                        </button>
+
+                                        <button type="reset"
+                                                class="gs-action-outline">
+
+                                            <i class="bi bi-arrow-counterclockwise"></i>
+
+                                            Reset Form
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Service Summary -->
+                <div class="col-lg-4">
+
+                    <aside class="gs-booking-summary">
+
+                        <h2>Service summary</h2>
+
+                        <div class="gs-summary-service">
+
+                            <div class="gs-summary-image">
+
+                                {% if service.image %}
+
+                                <img src="{{ service.image.url }}"
+                                     alt="{{ service.service_name }}">
+
+                                {% else %}
+
+                                <i class="bi bi-tools"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+
+                                <small>Selected Service</small>
+
+                                <h3>{{ service.service_name }}</h3>
+
+                            </div>
+
+                        </div>
+
+                        {% if service.service_desc %}
+
+                        <p class="gs-summary-description">
+
+                            {{ service.service_desc }}
+
+                        </p>
+
+                        {% endif %}
+
+                        <hr>
+
+                        <h3 class="gs-summary-heading">
+                            What happens next?
+                        </h3>
+
+                        <div class="gs-summary-step">
+
+                            <span>1</span>
+
+                            <p>Submit your service request.</p>
+
+                        </div>
+
+                        <div class="gs-summary-step">
+
+                            <span>2</span>
+
+                            <p>
+                                A service provider can contact you
+                                regarding your request.
+                            </p>
+
+                        </div>
+
+                        <div class="gs-summary-step">
+
+                            <span>3</span>
+
+                            <p>
+                                Coordinate your service with
+                                the professional.
+                            </p>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="gs-booking-help">
+
+                            <i class="bi bi-headset"></i>
+
+                            <div>
+
+                                <strong>Need assistance?</strong>
+
+                                <a href="{% url 'contact' %}">
+                                    Contact our team
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
 
             </div>
 
-        </form>
-    </div>
+        </div>
 
+    </section>
 
 </div>
 
-
-
-
 {% endblock body %}
-
-{% block js %}
-<script>
-
-    {% if thank %}
-    alert("Thanks for ordering with us. your order is is {{id}}. Use it to track the service using our service tracker!")
-
-    {% endif %}
-</script>
-{% endblock js %}

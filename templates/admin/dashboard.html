@@ -1,103 +1,31 @@
 {% extends 'admin/admin_nav.html' %}
-
-{% block css %}
-<style>
-    .first {
-        background: linear-gradient(to right, rgb(247, 110, 69), rgb(214, 174, 174));
-    }
-
-    .second {
-        background: linear-gradient(to right, rgb(57, 243, 113), rgb(141, 231, 164));
-
-    }
-
-    .third {
-        background: linear-gradient(to right, rgb(74, 76, 233), rgb(163, 158, 236));
-
-    }
-
-    .container {
-        height: 76vh;
-    }
-</style>
-{% endblock %}
-
+{% block title %}Dashboard{% endblock %}
 {% block body %}
-
-<div class="container">
-    <div class="row mt-5">
-        <div class="col-md-4">
-            <div class="card text-white first mb-3 d-flex" style="max-width: 100rem; min-height: 37vh;">
-                <div class="card-header text-center">Services</div>
-                <div class="card-body row justify-content-center align-items-center">
-
-                    <div class="col-md-8">
-                        <h3>Services</h3>
-                        <h4>Total: {{services}}</h4>
-                    </div>
-                    <div class="col-md-4">
-                        <i style="border-radius:50%;font-size:54px;color:rgb(0, 0, 0);padding:18px; opacity:0.7;"
-                            class="fa fa-users" aria-hidden="true"> </i>
-                    </div>
-
-                </div>
-                <hr>
-                <h5 class="text-center"><a href="{% url 'allservices' %}" class="card-box-footer text-dark">View More <i
-                            class="fa fa-arrow-circle-right"></i></a></h5>
-
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card second text-white mb-3 d-flex" style="max-width: 100rem; min-height: 37vh;">
-                <div class="card-header text-center">Customers</div>
-                <div class="card-body row justify-content-center align-items-center">
-
-                    <div class="col-md-8">
-                        <h3>Customers</h3>
-                        <h4>Total: {{customers}}</h4>
-                    </div>
-                    <div class="col-md-4">
-                        <i style="border-radius:50%;font-size:54px;color:rgb(0, 0, 0);padding:18px; opacity:0.7;"
-                            class="fa fa-users" aria-hidden="true"> </i>
-                    </div>
-
-                </div>
-                <hr>
-                <h5 class="text-center"><a href="{% url 'allcustomers' %}" class="card-box-footer text-dark">View More
-                        <i class="fa fa-arrow-circle-right"></i></a></h5>
-
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-white third mb-3 d-flex" style="max-width: 100rem; min-height: 37vh;">
-                <div class="card-header text-center">Service providers</div>
-                <div class="card-body row justify-content-center align-items-center">
-
-                    <div class="col-md-8">
-                        <h3>Service Providers</h3>
-                        <h4>Total: {{users}}</h4>
-
-                    </div>
-                    <div class="col-md-4">
-                        <i style="border-radius:50%;font-size:54px;color:rgb(0, 0, 0);padding:18px; opacity:0.7;"
-                            class="fa fa-users" aria-hidden="true"> </i>
-                    </div>
-
-                </div>
-                <hr>
-                <h5 class="text-center"><a href="{% url 'allusers' %}" class="card-box-footer text-dark">View More
-                        <i class="fa fa-arrow-circle-right"></i></a></h5>
-
-            </div>
-        </div>
+<header class="admin-page-heading">
+    <div><span class="admin-eyebrow">MANAGEMENT</span>
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{ request.user.username }}. Manage your marketplace.</p>
     </div>
 
-
-
-
+</header>
+<div class="admin-stats">
+    <article class="admin-card admin-stat"><i class="bi bi-tools"></i>
+        <span>Services</span><strong>{{ services }}</strong>
+        <a href="{% url 'allservices' %}">Manage services <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="admin-card admin-stat"><i class="bi bi-people"></i><span>Customers</span><strong>{{ customers }}</strong>
+        <a href="{% url 'allcustomers' %}">Manage customers <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="admin-card admin-stat"><i class="bi bi-person-badge"></i><span>Service providers</span><strong>{{ users }}</strong><a href="{% url 'allusers' %}">Manage service providers
+            <i class="bi bi-arrow-right"></i></a></article>
 </div>
-
-
-
-
+<section class="admin-card mt-4">
+    <h2>Quick actions</h2>
+    <div class="admin-quick"><a href="{% url 'add_service' %}"><i class="bi bi-plus-circle"></i>Add service<i
+                class="bi bi-chevron-right"></i></a><a href="{% url 'admin_booking' %}"><i
+                class="bi bi-calendar-check"></i>Review bookings<i class="bi bi-chevron-right"></i></a><a
+            href="{% url 'city_list' %}"><i class="bi bi-geo-alt"></i>Manage locations<i
+                class="bi bi-chevron-right"></i></a><a href="{% url 'feedback' %}"><i
+                class="bi bi-chat-left-text"></i>Read messages<i class="bi bi-chevron-right"></i></a></div>
+</section>
 {% endblock %}

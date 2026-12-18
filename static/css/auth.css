@@ -1,0 +1,819 @@
+
+/* =========================================
+   GharSewa 2.0
+   Authentication and Registration
+========================================= */
+
+.gs-auth-page {
+    --auth-primary: #0f766e;
+    --auth-primary-dark: #115e59;
+    --auth-primary-light: #f0fdfa;
+    --auth-heading: #0f172a;
+    --auth-text: #475569;
+    --auth-muted: #64748b;
+    --auth-background: #f8fafc;
+    --auth-white: #ffffff;
+    --auth-border: #e2e8f0;
+    --auth-radius: 20px;
+    --auth-transition: 0.25s ease;
+
+    min-height: 75vh;
+    padding: 30px 0 70px;
+    background: var(--auth-background);
+    color: var(--auth-text);
+}
+
+
+/* =========================================
+   Breadcrumb
+========================================= */
+
+.gs-auth-page .gs-auth-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 13px;
+    color: var(--auth-muted);
+}
+
+.gs-auth-page .gs-auth-breadcrumb a {
+    color: var(--auth-muted);
+    text-decoration: none;
+}
+
+.gs-auth-page .gs-auth-breadcrumb a:hover {
+    color: var(--auth-primary);
+}
+
+.gs-auth-page .gs-auth-breadcrumb i {
+    font-size: 10px;
+}
+
+.gs-auth-page .gs-auth-breadcrumb span {
+    color: var(--auth-primary);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Login Layout
+========================================= */
+
+.gs-auth-page .gs-auth-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    max-width: 1080px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--auth-white);
+    border: 1px solid var(--auth-border);
+    border-radius: 24px;
+    box-shadow: 0 15px 50px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================
+   Branding Panel
+========================================= */
+
+.gs-auth-page .gs-auth-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 50px 42px;
+    background: linear-gradient(
+        145deg,
+        #0f766e,
+        #134e4a
+    );
+    color: var(--auth-white);
+}
+
+.gs-auth-page .gs-auth-brand::before,
+.gs-auth-page .gs-auth-brand::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.gs-auth-page .gs-auth-brand::before {
+    width: 350px;
+    height: 350px;
+    right: -160px;
+    top: -140px;
+}
+
+.gs-auth-page .gs-auth-brand::after {
+    width: 450px;
+    height: 450px;
+    bottom: -280px;
+    left: -200px;
+}
+
+.gs-auth-page .gs-auth-brand-content {
+    position: relative;
+    z-index: 1;
+}
+
+.gs-auth-page .gs-auth-brand-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 65px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.gs-auth-page .gs-auth-brand-label i {
+    font-size: 27px;
+}
+
+.gs-auth-page .gs-auth-brand h2 {
+    color: var(--auth-white);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.gs-auth-page .gs-auth-brand p {
+    color: #ccfbf1;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 35px;
+}
+
+.gs-auth-page .gs-auth-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gs-auth-page .gs-auth-benefits > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.gs-auth-page .gs-auth-benefits i {
+    color: #99f6e4;
+    font-size: 20px;
+}
+
+.gs-auth-page .gs-auth-brand-footer {
+    position: relative;
+    z-index: 1;
+    padding-top: 50px;
+    color: #ccfbf1;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   Login Form Panel
+========================================= */
+
+.gs-auth-page .gs-auth-form-panel {
+    padding: 42px;
+    min-width: 0;
+}
+
+.gs-auth-page .gs-auth-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 24px;
+    background: var(--auth-primary-light);
+    color: var(--auth-primary);
+    border-radius: 16px;
+    font-size: 29px;
+}
+
+.gs-auth-page .gs-auth-label {
+    display: inline-block;
+    color: var(--auth-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.gs-auth-page .gs-auth-heading {
+    margin-bottom: 30px;
+}
+
+.gs-auth-page .gs-auth-heading h1 {
+    color: var(--auth-heading);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.gs-auth-page .gs-auth-heading p {
+    color: var(--auth-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Form Fields
+========================================= */
+
+.gs-auth-page .gs-auth-field {
+    margin-bottom: 22px;
+}
+
+.gs-auth-page label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--auth-heading);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gs-auth-page .form-control,
+.gs-auth-page .form-select {
+    min-height: 50px;
+    padding: 12px 15px;
+    background-color: var(--auth-white);
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    color: var(--auth-heading);
+    font-size: 14px;
+    transition: var(--auth-transition);
+}
+
+.gs-auth-page .form-select {
+    padding-right: 36px;
+}
+
+.gs-auth-page .form-control::placeholder {
+    color: var(--auth-muted);
+    opacity: 0.85;
+}
+
+.gs-auth-page .form-control:focus,
+.gs-auth-page .form-select:focus {
+    border-color: var(--auth-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    outline: none;
+}
+
+.gs-auth-page .gs-auth-input {
+    position: relative;
+}
+
+.gs-auth-page .gs-auth-input > i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--auth-muted);
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.gs-auth-page .gs-auth-input .form-control {
+    padding-left: 44px;
+}
+
+.gs-auth-page .gs-password-field .form-control {
+    padding-right: 50px;
+}
+
+.gs-auth-page .gs-auth-help {
+    display: block;
+    margin-top: 8px;
+    color: var(--auth-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   Password Visibility
+========================================= */
+
+.gs-auth-page .gs-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: var(--auth-muted);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.gs-auth-page .gs-password-toggle:hover {
+    background: var(--auth-primary-light);
+    color: var(--auth-primary);
+}
+
+.gs-auth-page .gs-password-toggle:focus-visible {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   Primary Button
+========================================= */
+
+.gs-auth-page .gs-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 22px;
+    background: var(--auth-primary);
+    border: 1px solid var(--auth-primary);
+    border-radius: 10px;
+    color: var(--auth-white);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--auth-transition);
+}
+
+.gs-auth-page .gs-auth-btn:hover {
+    background: var(--auth-primary-dark);
+    border-color: var(--auth-primary-dark);
+    color: var(--auth-white);
+    transform: translateY(-1px);
+}
+
+.gs-auth-page .gs-auth-btn:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   Authentication Divider
+========================================= */
+
+.gs-auth-page .gs-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0;
+    color: var(--auth-muted);
+    font-size: 12px;
+}
+
+.gs-auth-page .gs-auth-divider::before,
+.gs-auth-page .gs-auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--auth-border);
+}
+
+
+/* =========================================
+   Account Type Options
+========================================= */
+
+.gs-auth-page .gs-auth-account-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gs-auth-page .gs-auth-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    background: var(--auth-white);
+    border: 1px solid var(--auth-border);
+    border-radius: 12px;
+    color: var(--auth-heading);
+    text-decoration: none;
+    transition: var(--auth-transition);
+}
+
+.gs-auth-page .gs-auth-option:hover {
+    background: var(--auth-primary-light);
+    border-color: #99d5ce;
+    color: var(--auth-primary);
+}
+
+.gs-auth-page .gs-auth-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background: var(--auth-primary-light);
+    color: var(--auth-primary);
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.gs-auth-page .gs-auth-option > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-auth-page .gs-auth-option strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.gs-auth-page .gs-auth-option small {
+    display: block;
+    color: var(--auth-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gs-auth-page .gs-auth-option > i {
+    color: var(--auth-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   Login Switch
+========================================= */
+
+.gs-auth-page .gs-auth-switch {
+    margin-top: 26px;
+    text-align: center;
+}
+
+.gs-auth-page .gs-auth-switch a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--auth-muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.gs-auth-page .gs-auth-switch a:hover {
+    color: var(--auth-primary);
+}
+
+
+/* =========================================
+   Registration Layout
+========================================= */
+
+.gs-auth-page .gs-register-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.gs-auth-page .gs-register-header {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.gs-auth-page .gs-register-header .gs-auth-icon {
+    margin: 0 auto 22px;
+    width: 70px;
+    height: 70px;
+    font-size: 32px;
+}
+
+.gs-auth-page .gs-register-header h1 {
+    color: var(--auth-heading);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.gs-auth-page .gs-register-header p {
+    color: var(--auth-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.gs-auth-page .gs-register-card {
+    padding: 40px;
+    background: var(--auth-white);
+    border: 1px solid var(--auth-border);
+    border-radius: var(--auth-radius);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================
+   Registration Sections
+========================================= */
+
+.gs-auth-page .gs-register-section {
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--auth-border);
+}
+
+.gs-auth-page .gs-register-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.gs-auth-page .gs-register-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--auth-primary-light);
+    color: var(--auth-primary);
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.gs-auth-page .gs-register-section-heading h2 {
+    color: var(--auth-heading);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.gs-auth-page .gs-register-section-heading p {
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   File Upload Fields
+========================================= */
+
+.gs-auth-page .gs-file-input {
+    min-height: 50px;
+    padding: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.gs-auth-page .gs-file-input::file-selector-button {
+    padding: 9px 13px;
+    margin: -3px 12px -3px -3px;
+    background: var(--auth-primary-light);
+    color: var(--auth-primary);
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--auth-transition);
+}
+
+.gs-auth-page .gs-file-input:hover::file-selector-button {
+    background: #ccfbf1;
+}
+
+
+/* =========================================
+   Registration Footer
+========================================= */
+
+.gs-auth-page .gs-register-footer {
+    text-align: center;
+}
+
+.gs-auth-page .gs-register-footer .gs-auth-btn {
+    width: auto;
+    min-width: 280px;
+}
+
+.gs-auth-page .gs-register-footer p {
+    color: var(--auth-muted);
+    font-size: 14px;
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+.gs-auth-page .gs-register-footer a,
+.gs-auth-page .gs-register-alternative a {
+    color: var(--auth-primary);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.gs-auth-page .gs-register-footer a:hover,
+.gs-auth-page .gs-register-alternative a:hover {
+    text-decoration: underline;
+}
+
+.gs-auth-page .gs-register-alternative {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    color: var(--auth-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =========================================
+   Administrator Registration
+========================================= */
+
+.gs-auth-page .gs-admin-register {
+    max-width: 760px;
+}
+
+.gs-auth-page .gs-auth-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 30px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+}
+
+.gs-auth-page .gs-auth-notice > i {
+    flex-shrink: 0;
+    color: #b45309;
+    font-size: 23px;
+}
+
+.gs-auth-page .gs-auth-notice strong {
+    display: block;
+    color: #92400e;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.gs-auth-page .gs-auth-notice p {
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Accessibility
+========================================= */
+
+.gs-auth-page a:focus-visible {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .gs-auth-page .gs-auth-brand {
+        padding: 35px 28px;
+    }
+
+    .gs-auth-page .gs-auth-form-panel {
+        padding: 35px 28px;
+    }
+
+    .gs-auth-page .gs-auth-brand-label {
+        margin-bottom: 45px;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .gs-auth-page {
+        padding: 22px 0 45px;
+    }
+
+    .gs-auth-page .gs-auth-layout {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+        border-radius: 18px;
+    }
+
+    .gs-auth-page .gs-auth-brand {
+        padding: 30px 25px;
+    }
+
+    .gs-auth-page .gs-auth-brand-label {
+        margin-bottom: 22px;
+    }
+
+    .gs-auth-page .gs-auth-brand h2 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .gs-auth-page .gs-auth-brand p {
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .gs-auth-page .gs-auth-benefits,
+    .gs-auth-page .gs-auth-brand-footer {
+        display: none;
+    }
+
+    .gs-auth-page .gs-auth-form-panel {
+        padding: 28px 24px;
+    }
+
+    .gs-auth-page .gs-register-card {
+        padding: 25px;
+    }
+
+    .gs-auth-page .gs-register-section {
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+    }
+
+    .gs-auth-page .gs-register-header {
+        margin-bottom: 28px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gs-auth-page .gs-auth-form-panel {
+        padding: 24px 18px;
+    }
+
+    .gs-auth-page .gs-register-card {
+        padding: 22px 18px;
+    }
+
+    .gs-auth-page .gs-register-footer .gs-auth-btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .gs-auth-page .gs-register-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .gs-auth-page .gs-auth-option {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .gs-auth-page .gs-auth-option strong {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-auth-page *,
+    .gs-auth-page *::before,
+    .gs-auth-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

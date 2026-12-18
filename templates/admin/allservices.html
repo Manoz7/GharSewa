@@ -1,75 +1,56 @@
 {% extends 'admin/admin_nav.html' %}
-<style>
-    .image-thumbnail {
-        display: block;
-        height: 10vh;
-        max-width: 10vw;
-    }
-
-    img {
-        display: block;
-        height: 10vh;
-        max-width: 10vw;
-    }
-
-    .card-row {
-        justify-content: flex-start;
-    }
-</style>
-
+{% block title %}Services{% endblock %}
 {% block body %}
-
-<div class="container mt-2">
-    <h2 class="text-center mb-3 text-primary">Our Services</h2>
-    <hr>
-    <div class="row">
-
-        <div class="col-md-10"> &nbsp;</div>
-        <div class="col-md-2">
-            <a href="{% url 'add_service' %}" class="btn btn-outline-primary mb-3">Add Service</a>
-        </div>
-
+<header class="admin-page-heading">
+    <div><span class="admin-eyebrow">MANAGEMENT</span>
+        <h1>Services</h1>
+        <p>Manage the service catalog.</p>
     </div>
-    {% include '../messages.html' %}
+</header>
+<a class="btn btn-primary mb-3" href="{% url 'add_service' %}">Add service</a>
+<section class="admin-card">
+    <div class="admin-toolbar">
+        <h2>Services</h2><input class="form-control admin-search" type="search" placeholder="Search records"
+            aria-label="Search records" data-filter>
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>{% for i in services %}<tr data-record>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{% if i.image %}<img class="admin-thumb" src="{{ i.image.url }}" alt="">{% else %}<span
+                            class="admin-thumb admin-placeholder"><i class="bi bi-image"></i></span>{% endif %}</td>
+                    <td>{{ i.service_name }}</td>
+                    <td>{{ i.service_desc }}</td>
+                    <td><a class="btn btn-sm btn-outline-secondary"
+                            href="{% url 'editservices' i.service_id %}">Edit</a>
+                            
+                        <form method="POST" action="{% url 'deleteService' i.service_id %}" class="d-inline"
+                            onsubmit="return confirm('Delete this service?');">
 
+                            {% csrf_token %}
 
-    <table class="table table-hover table-bordered">
-        <thead class="table-dark">
-            <tr>
-                <th scope="col">S.N.</th>
-                <th scope="col">Service Name</th>
-                <th scope="col">Image</th>
-                <th scope="col">Description</th>
-                <th scope="col" colspan="2">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for i in services %}
-            <tr>
-                <th scope="row">{{forloop.counter}}</th>
-                <td>{{i.service_name}}</td>
-                <td>
-                    <img src="{{i.image.url}}" width="123px" height="100px" class="image-thumbnail"
-                        alt="{{i.service_name}}">
-                </td>
-                <td>{{i.service_desc}}</td>
-                <td style="width:100px">
-                    <div class="d-flex mt-2">
-                        <a href="{% url 'editservices' i.service_id %}" class="m-1">
-                            <button class="btn btn-success"><i class="fa fa-edit"></i></button></a>
-                        <a href="{% url 'deleteService' i.service_id %}" class="m-1">
-                            <button class="btn btn-danger" onclick="return confirm('Are you sure?')">
-                                <i class="fa fa-trash"></i>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+
+                                <i class="bi bi-trash"></i>
+                                Delete
+
                             </button>
-                        </a>
 
-                    </div>
-                </td>
-
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-</div>
+                        </form>
+                </tr>{% empty %}<tr>
+                    <td colspan="5" class="admin-empty">No records available.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    <p class="admin-empty" data-no-results hidden>No matching records.</p>
+</section>
 {% endblock %}

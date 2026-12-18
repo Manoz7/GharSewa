@@ -1,103 +1,443 @@
+
 {% extends 'base.html' %}
-{% block title %} Booking {% endblock %}
+{% load static %}
+
+{% block title %}Book a Professional{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+<link rel="stylesheet" href="{% static 'css/bookings.css' %}">
+{% endblock css %}
+
 {% block body %}
-<div class="container mt-3">
-    <div class="card">
-        <div class="card-header">
-            <h3 class="text-center">Service and Service Provider to be booked:: </h3>
+
+<div class="gs-services-page gs-bookings-page">
+
+    <!-- Page Header -->
+
+    <section class="gs-page-hero">
+        <div class="container">
+
+            <nav class="gs-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <a href="/services">Services</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>Book a Professional</span>
+            </nav>
+
+            <span class="gs-page-label">
+                <i class="bi bi-calendar-check"></i>
+                SERVICE BOOKING
+            </span>
+
+            <h1>Schedule your service.</h1>
+
+            <p>
+                Choose your preferred date and duration
+                to request a booking with your professional.
+            </p>
+
         </div>
-        <div class="card-body row">
-            <div class="col-md-4">
-                <h6 class="text-danger"><u> Service details</u></h6>
-                <h2 class="card-title">{{serv.service.service_name}}</h2>
-            </div>
-            <div class="col-md-1 m-3">
-                <h1> => </h1>
-            </div>
-            <div class="col-md-6 p-0 m-0">
-                <h6 class="text-danger"><u> Service Provider details</u></h6>
-                <p class="m-0">Full Name: {{serv.user.first_name}} {{serv.user.last_name}}</p>
-                <p class="m-0">Contact: {{serv.phone}}</p>
-                <p class="m-0">Address: {{serv.address}}</p>
-                <p class="m-0">Experience: {{serv.experience}}</p>
-            </div>
+    </section>
 
 
-        </div>
-    </div>
+    <!-- Booking Content -->
 
-    <hr>
+    <section class="gs-page-section">
+        <div class="container">
 
-    <div class="col-md-8">
+            <div class="row g-4 align-items-start">
+
+                <!-- Booking Form -->
+
+                <div class="col-lg-8">
+
+                    <div class="gs-bk-card">
+
+                        <div class="gs-bk-card-heading">
+
+                            <div class="gs-bk-icon">
+                                <i class="bi bi-calendar2-week"></i>
+                            </div>
+
+                            <div>
+                                <h2>Booking information</h2>
+                                <p>
+                                    Provide your contact details
+                                    and preferred schedule.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <form action="" method="POST">
+
+                            {% csrf_token %}
+
+                            <!-- Contact Information -->
+
+                            <h3 class="gs-bk-section-title">
+                                <i class="bi bi-person"></i>
+                                Contact information
+                            </h3>
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <label for="name"
+                                           class="gs-form-label">
+                                        Full Name
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-person"></i>
+
+                                        <input type="text"
+                                               id="name"
+                                               name="name"
+                                               class="form-control"
+                                               placeholder="Enter your full name"
+                                               value="{{ customer.user.first_name }} {{ customer.user.last_name }}"
+                                               autocomplete="name"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label for="phone"
+                                           class="gs-form-label">
+                                        Phone Number
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-telephone"></i>
+
+                                        <input type="tel"
+                                               id="phone"
+                                               name="phone"
+                                               class="form-control"
+                                               value="{{ customer.phone }}"
+                                               placeholder="Enter phone number"
+                                               autocomplete="tel"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label for="address"
+                                           class="gs-form-label">
+                                        Service Address
+                                    </label>
+
+                                    <div class="gs-form-input">
+
+                                        <i class="bi bi-geo-alt"></i>
+
+                                        <input type="text"
+                                               id="address"
+                                               name="address"
+                                               class="form-control"
+                                               placeholder="Enter the service location"
+                                               autocomplete="street-address"
+                                               required>
+
+                                    </div>
+
+                                    <small class="gs-bk-help">
+                                        Enter the address where the
+                                        service will be performed.
+                                    </small>
+
+                                </div>
+
+                            </div>
 
 
-    </div>
+                            <hr class="gs-bk-divider">
 
-    <hr>
-    <div>
-        <h4>Please Fill Up The Booking Details</h4>
-        <hr>
 
-        <form action="" method="POST">
-            {% csrf_token %}
-            <div class="form-group mt-2">
-                <label>Name</label>
-                <input type="text" class="form-control" name="name" placeholder="Enter Name" value="{{customer.user.first_name}} {{customer.user.last_name}}" required>
-            </div>
-            <div class="form-group my-2">
-                <label>Contact</label>
-                <input type="tel" class="form-control" name="phone" placeholder="Enter Phone" value="{{customer.phone}}" required>
-            </div>
-            <div class="form-group">
-                <label>Address</label>
-                <input type="text" class="form-control" name="address" placeholder="Enter address" required>
-            </div>
-            <div class="form-group mt-2">
-                <div class="row">
-                    <div class="col">
-                        <label>Date</label>
-                        <input type="date" class="form-control" name="date" placeholder="Enter Date" required>
+                            <!-- Schedule Information -->
+
+                            <h3 class="gs-bk-section-title">
+                                <i class="bi bi-clock"></i>
+                                Service schedule
+                            </h3>
+
+                            <div class="row g-4">
+
+                                <div class="col-md-4">
+
+                                    <label for="date"
+                                           class="gs-form-label">
+                                        Booking Date
+                                    </label>
+
+                                    <input type="date"
+                                           id="date"
+                                           name="date"
+                                           class="form-control"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <label for="day"
+                                           class="gs-form-label">
+                                        Number of Days
+                                    </label>
+
+                                    <select id="day"
+                                            name="day"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="" selected disabled>
+                                            Select Days
+                                        </option>
+
+                                        <option value="1">1 day</option>
+                                        <option value="2">2 days</option>
+                                        <option value="4">4 days</option>
+                                        <option value="7">7 days</option>
+                                        <option value="15">15 days</option>
+                                        <option value="30">30 days</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <label for="hour"
+                                           class="gs-form-label">
+                                        Service Hours
+                                    </label>
+
+                                    <select id="hour"
+                                            name="hour"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="" selected disabled>
+                                            Select Hours
+                                        </option>
+
+                                        <option value="1-2">1–2 hours</option>
+                                        <option value="2-4">2–4 hours</option>
+                                        <option value="4-6">4–6 hours</option>
+                                        <option value="6-8">6–8 hours</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Booking Notice -->
+
+                            <div class="gs-bk-notice">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <div>
+
+                                    <strong>Booking confirmation</strong>
+
+                                    <p>
+                                        Your booking request is subject
+                                        to acceptance by the selected
+                                        service provider.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Form Actions -->
+
+                            <div class="gs-bk-actions">
+
+                                <button type="submit"
+                                        class="gs-action-btn">
+
+                                    <i class="bi bi-calendar-check"></i>
+
+                                    Request Booking
+
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </button>
+
+                                <button type="reset"
+                                        class="gs-action-outline">
+
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+
+                                    Reset Form
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
                     </div>
-                    <div class="col">
-                        <label>Day</label>
-                        <select class="form-control" name="day" required>
-                            <option>Select Days</option>
-                            <option>1</option>
-                            <option>2</option>
-                            <option>4</option>
-                            <option>7</option>
-                            <option>15</option>
-                            <option>30</option>
 
-                        </select>
-                    </div>
-                    <div class="col">
-                        <label>Hour</label>
-                        <select class="form-control" name="hour" required>
-                            <option>Select Hours</option>
-                            <option>1-2</option>
-                            <option>2-4</option>
-                            <option>4-6</option>
-                            <option>6-8</option>
-                        </select>
-                    </div>
+                </div>
+
+
+                <!-- Selected Professional -->
+
+                <div class="col-lg-4">
+
+                    <aside class="gs-bk-card gs-bk-summary">
+
+                        <h2>Booking summary</h2>
+
+                        <div class="gs-bk-service">
+
+                            <div class="gs-bk-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                            <div>
+
+                                <small>Selected Service</small>
+
+                                <h3>{{ serv.service.service_name }}</h3>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="gs-bk-divider">
+
+                        <h3 class="gs-bk-section-title">
+                            Your professional
+                        </h3>
+
+                        <div class="gs-bk-person">
+
+                            <div class="gs-bk-avatar">
+
+                                {% if serv.image %}
+
+                                <img src="{{ serv.image.url }}"
+                                     alt="{{ serv.user.first_name }}">
+
+                                {% else %}
+
+                                <i class="bi bi-person"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    {{ serv.user.first_name }}
+                                    {{ serv.user.last_name }}
+                                </h3>
+
+                                <span>
+                                    {{ serv.service.service_name }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gs-bk-info">
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <div>
+
+                                    <small>Contact Number</small>
+
+                                    <a href="tel:{{ serv.phone }}">
+                                        {{ serv.phone }}
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                <div>
+
+                                    <small>Address</small>
+
+                                    <strong>{{ serv.address }}</strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="gs-bk-info-row">
+
+                                <i class="bi bi-briefcase"></i>
+
+                                <div>
+
+                                    <small>Experience</small>
+
+                                    <strong>
+                                        {{ serv.experience }} years
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="gs-bk-divider">
+
+                        <div class="gs-bk-help-box">
+
+                            <i class="bi bi-headset"></i>
+
+                            <div>
+
+                                <strong>Need assistance?</strong>
+
+                                <a href="{% url 'contact' %}">
+                                    Contact our team
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
                 </div>
 
             </div>
-            <div class="form-group my-2">
-                <button type="submit" class="btn btn-outline-primary" onclick="booked()">Book Now</button>
-                <button type="reset" class="btn btn-outline-danger">Reset</button>
 
-            </div>
-        </form>
-    </div>
+        </div>
+    </section>
+
 </div>
-{% endblock %}
-{% block js %}
-<script>
-    function booked() {
-        alert('The service has been booked!!!')
-        window.location = ''
-    }
-</script>
-{% endblock %}
+
+{% endblock body %}

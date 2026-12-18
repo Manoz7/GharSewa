@@ -1,0 +1,787 @@
+
+/* =========================================
+   GharSewa 2.0
+   Homepage Stylesheet
+========================================= */
+
+:root {
+    --gs-primary: #0f766e;
+    --gs-primary-dark: #115e59;
+    --gs-primary-light: #f0fdfa;
+    --gs-heading: #0f172a;
+    --gs-text: #475569;
+    --gs-muted: #64748b;
+    --gs-background: #f8fafc;
+    --gs-white: #ffffff;
+    --gs-border: #e2e8f0;
+    --gs-radius: 16px;
+    --gs-transition: 0.25s ease;
+}
+
+
+/* =========================================
+   Shared Homepage Components
+========================================= */
+
+.gs-section {
+    padding: 88px 0;
+}
+
+.gs-section-light {
+    background: var(--gs-background);
+}
+
+.gs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gs-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.gs-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.gs-section-heading h2,
+.gs-centered-heading h2,
+.gs-about-title {
+    color: var(--gs-heading);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.gs-section-heading p,
+.gs-centered-heading p {
+    color: var(--gs-muted);
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.gs-centered-heading {
+    max-width: 650px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.gs-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gs-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gs-text-link:hover {
+    color: var(--gs-primary-dark);
+}
+
+
+/* =========================================
+   Buttons
+========================================= */
+
+.gs-btn-primary,
+.gs-btn-outline,
+.gs-btn-white,
+.gs-btn-transparent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    min-height: 48px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--gs-transition);
+}
+
+.gs-btn-primary {
+    background: var(--gs-primary);
+    color: var(--gs-white);
+}
+
+.gs-btn-primary:hover {
+    background: var(--gs-primary-dark);
+    color: var(--gs-white);
+    transform: translateY(-2px);
+}
+
+.gs-btn-outline {
+    border-color: var(--gs-border);
+    color: var(--gs-heading);
+    background: var(--gs-white);
+}
+
+.gs-btn-outline:hover {
+    color: var(--gs-primary);
+    border-color: var(--gs-primary);
+    background: var(--gs-primary-light);
+}
+
+.gs-btn-white {
+    background: var(--gs-white);
+    color: var(--gs-primary-dark);
+}
+
+.gs-btn-white:hover {
+    background: #e6fffa;
+    color: var(--gs-primary-dark);
+}
+
+.gs-btn-transparent {
+    color: var(--gs-white);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.gs-btn-transparent:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--gs-white);
+}
+
+.gs-btn-primary:focus-visible,
+.gs-btn-outline:focus-visible,
+.gs-btn-white:focus-visible,
+.gs-btn-transparent:focus-visible,
+.gs-service-card:focus-visible,
+.gs-text-link:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   Hero Section
+========================================= */
+
+.gs-hero {
+    position: relative;
+    padding: 80px 0 90px;
+    background: linear-gradient(
+        120deg,
+        #f0fdfa 0%,
+        #ffffff 65%
+    );
+}
+
+.gs-hero-title {
+    color: var(--gs-heading);
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+    margin-bottom: 24px;
+}
+
+.gs-hero-title span {
+    display: block;
+    color: var(--gs-primary);
+}
+
+.gs-hero-description {
+    color: var(--gs-text);
+    font-size: 17px;
+    line-height: 1.85;
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+
+.gs-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.gs-hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.gs-hero-benefits span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gs-muted);
+    font-size: 13px;
+}
+
+.gs-hero-benefits i {
+    color: var(--gs-primary);
+}
+
+.gs-hero-image {
+    position: relative;
+}
+
+.gs-hero-image > img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.gs-floating-card {
+    position: absolute;
+    left: -24px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+}
+
+.gs-floating-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    font-size: 24px;
+}
+
+.gs-floating-card strong {
+    display: block;
+    color: var(--gs-heading);
+    font-size: 14px;
+}
+
+.gs-floating-card small {
+    display: block;
+    color: var(--gs-muted);
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   Search Form
+========================================= */
+
+.gs-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    max-width: 540px;
+}
+
+.gs-search-form > i {
+    margin-left: 12px;
+    color: var(--gs-muted);
+    font-size: 18px;
+}
+
+.gs-search-form input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--gs-heading);
+    font-size: 14px;
+}
+
+.gs-search-form:focus-within {
+    border-color: var(--gs-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.gs-search-form button {
+    padding: 12px 22px;
+    background: var(--gs-primary);
+    color: var(--gs-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--gs-transition);
+}
+
+.gs-search-form button:hover {
+    background: var(--gs-primary-dark);
+}
+
+
+/* =========================================
+   Service Highlights
+========================================= */
+
+.gs-highlights {
+    padding: 28px 0;
+    background: var(--gs-white);
+    border-top: 1px solid var(--gs-border);
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.gs-highlight-item > i {
+    color: var(--gs-primary);
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.gs-highlight-item strong {
+    display: block;
+    color: var(--gs-heading);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.gs-highlight-item small {
+    display: block;
+    color: var(--gs-muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+
+/* =========================================
+   Service Cards
+========================================= */
+
+.gs-service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 200px;
+    padding: 24px 14px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    text-align: center;
+    text-decoration: none;
+    transition: var(--gs-transition);
+}
+
+.gs-service-card:hover {
+    border-color: var(--gs-primary);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+}
+
+.gs-service-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: var(--gs-background);
+    overflow: hidden;
+}
+
+.gs-service-image img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.gs-service-image i {
+    font-size: 32px;
+    color: var(--gs-primary);
+}
+
+.gs-service-card h3 {
+    color: var(--gs-heading);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.gs-service-card > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--gs-primary);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.gs-empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--gs-background);
+    border: 1px dashed var(--gs-border);
+    border-radius: var(--gs-radius);
+}
+
+.gs-empty-state i {
+    color: var(--gs-primary);
+    font-size: 36px;
+}
+
+.gs-empty-state h3 {
+    margin: 15px 0 8px;
+    font-size: 20px;
+    color: var(--gs-heading);
+}
+
+.gs-empty-state p {
+    color: var(--gs-muted);
+    margin: 0;
+}
+
+
+/* =========================================
+   How It Works
+========================================= */
+
+.gs-step-card {
+    position: relative;
+    height: 100%;
+    padding: 32px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    transition: var(--gs-transition);
+}
+
+.gs-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gs-primary);
+}
+
+.gs-step-number {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: #cbd5e1;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.gs-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: var(--gs-primary-light);
+    color: var(--gs-primary);
+    border-radius: 14px;
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+.gs-step-card h3,
+.gs-feature-card h3 {
+    color: var(--gs-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.gs-step-card p,
+.gs-feature-card p {
+    color: var(--gs-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* =========================================
+   About Section
+========================================= */
+
+.gs-about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.gs-about-description {
+    color: var(--gs-text);
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 18px;
+}
+
+.gs-about-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 26px 0;
+}
+
+.gs-about-list span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gs-heading);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.gs-about-list i {
+    color: var(--gs-primary);
+    font-size: 18px;
+}
+
+
+/* =========================================
+   Why Choose Us
+========================================= */
+
+.gs-feature-card {
+    height: 100%;
+    padding: 30px;
+    background: var(--gs-white);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    transition: var(--gs-transition);
+}
+
+.gs-feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gs-primary);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================
+   Call To Action
+========================================= */
+
+.gs-cta-section {
+    padding: 70px 0;
+    background: var(--gs-white);
+}
+
+.gs-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 50px;
+    border-radius: 24px;
+    background: linear-gradient(
+        120deg,
+        #0f766e,
+        #134e4a
+    );
+    color: var(--gs-white);
+}
+
+.gs-cta-content > span {
+    display: block;
+    color: #99f6e4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.gs-cta-content h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 750;
+    color: var(--gs-white);
+    margin-bottom: 12px;
+}
+
+.gs-cta-content p {
+    color: #ccfbf1;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.gs-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .gs-hero {
+        padding: 60px 0;
+    }
+
+    .gs-hero-image > img {
+        height: 400px;
+    }
+
+    .gs-floating-card {
+        left: 20px;
+    }
+
+    .gs-section {
+        padding: 65px 0;
+    }
+
+    .gs-about-image img {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .gs-hero {
+        padding: 44px 0;
+    }
+
+    .gs-hero-title {
+        letter-spacing: -1.5px;
+    }
+
+    .gs-hero-description {
+        font-size: 15px;
+    }
+
+    .gs-hero-image > img {
+        height: 300px;
+        border-radius: 18px;
+    }
+
+    .gs-floating-card {
+        left: 12px;
+        bottom: 12px;
+        padding: 12px;
+    }
+
+    .gs-section {
+        padding: 48px 0;
+    }
+
+    .gs-section-heading {
+        margin-bottom: 28px;
+    }
+
+    .gs-centered-heading {
+        margin-bottom: 30px;
+    }
+
+    .gs-service-card {
+        min-height: 175px;
+        padding: 20px 12px;
+    }
+
+    .gs-step-card,
+    .gs-feature-card {
+        padding: 24px;
+    }
+
+    .gs-about-image img {
+        height: 280px;
+    }
+
+    .gs-highlight-item {
+        gap: 10px;
+    }
+
+    .gs-highlight-item > i {
+        font-size: 23px;
+    }
+
+    .gs-cta {
+        padding: 30px 24px;
+        border-radius: 18px;
+    }
+
+    .gs-cta-section {
+        padding: 40px 0;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gs-hero-actions {
+        flex-direction: column;
+    }
+
+    .gs-hero-actions a {
+        width: 100%;
+    }
+
+    .gs-search-form {
+        gap: 8px;
+    }
+
+    .gs-search-form button {
+        padding: 12px 15px;
+    }
+
+    .gs-search-form input {
+        font-size: 13px;
+    }
+
+    .gs-hero-benefits {
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .gs-cta-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .gs-cta-actions a {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-service-card,
+    .gs-feature-card,
+    .gs-step-card,
+    .gs-btn-primary,
+    .gs-btn-outline,
+    .gs-btn-white,
+    .gs-btn-transparent {
+        transition: none;
+        transform: none !important;
+    }
+
+}

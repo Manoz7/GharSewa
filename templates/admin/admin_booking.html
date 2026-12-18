@@ -1,66 +1,47 @@
 {% extends 'admin/admin_nav.html' %}
-
-{% block css%}
-<style>
-    
-    .hidden {
-        display: none;
-    }
-    h2 {
-        text-shadow: 20px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        line-height: 1.65;
-        font-weight: bold;
-        font-family: monospace;
-        padding: 0.5rem;
-        text-align: center;
-        color: #414141;
-
-
-    }
-</style>
-{% endblock %}
-
+{% block title %}Bookings{% endblock %}
 {% block body %}
-<div class="container-fluid">
-    <div class="container my-4">
-        <h2>All Booking Status and Details</h2>
-        <hr>
-        <table class=" table table-hover">
-            <thead class="table-dark text-white">
+<header class="admin-page-heading">
+    <div><span class="admin-eyebrow">MANAGEMENT</span>
+        <h1>Bookings</h1>
+        <p>Review all service booking details.</p>
+    </div>
+</header>
+<section class="admin-card">
+    <div class="admin-toolbar">
+        <h2>Bookings</h2><input class="form-control admin-search" type="search" placeholder="Search records"
+            aria-label="Search records" data-filter>
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead>
                 <tr>
-                    <th scope="col">S.No</th>
-                    <th scope="col">Service Booked</th>
+                    <th scope="col">#</th>
+                    <th scope="col">Service</th>
                     <th scope="col">Customer</th>
                     <th scope="col">Address</th>
-                    <th scope="col">Service Provider</th>
-
-                    <th scope="col">Book Date</th>
-                    <th scope="col">Book Days</th>
-                    <th scope="col">Book Hours</th>
+                    <th scope="col">Provider</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Days</th>
+                    <th scope="col">Hours</th>
                     <th scope="col">Status</th>
                 </tr>
             </thead>
-            <tbody>
-                {% for book in books%}
-                <tr>
-                    <th scope="row">{{forloop.counter}}</th>
-                    <td>{{book.user.service.service_name}}</td>
-                    <td>{{book.customer.user.first_name}} {{book.customer.user.last_name}}</td>
-                    <td>{{book.customer.address}}</td>
-                    <td>{{book.user.user.first_name}} {{book.user.user.last_name}}</td>
-                    <td>{{book.book_date}}</td>
-                    <td>{{book.book_days}} days</td>
-                    <td>{{book.book_hours}} hours</td>
-                    <td>{{book.status.status}}</td>
-                    
-                </tr>
-                {% endfor %}
-    
-            </tbody>
+            <tbody>{% for book in books %}<tr data-record>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ book.user.service.service_name }}</td>
+                    <td>{{ book.customer.user.first_name }} {{ book.customer.user.last_name }}</td>
+                    <td>{{ book.customer.address }}</td>
+                    <td>{{ book.user.user.first_name }} {{ book.user.user.last_name }}</td>
+                    <td>{{ book.book_date }}</td>
+                    <td>{{ book.book_days }}</td>
+                    <td>{{ book.book_hours }}</td>
+                    <td><span class="admin-status" data-status="{{ book.status.status }}">{{ book.status.status }}</span></td>
+                </tr>{% empty %}<tr>
+                    <td colspan="9" class="admin-empty">No records available.</td>
+                </tr>{% endfor %}</tbody>
         </table>
     </div>
-    
-</div>
+    <p class="admin-empty" data-no-results hidden>No matching records.</p>
+</section>
 {% endblock %}

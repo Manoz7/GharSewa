@@ -1,129 +1,491 @@
-  
-{% extends 'base.html' %}
+
+{% extends 'admin/admin_nav.html' %}
 {% load static %}
-{% block title %} Admin {% endblock title %}
-{% block css %}
-<style>
-    a{
-        text-decoration: none;
-    }
-    .table{
-        border: 1px solid rgb(3, 3, 3);
-        border-radius: 20px;
-    }
-    .col{
-        border: 1px solid grey;
 
-    }
-    h2, h3{
-        font-family: cursive;
-    }
-    
-</style>
-{% endblock %}
+{% block title %}Marketplace Overview{% endblock title %}
 
+{% block body %}
 
-{% block body%}
+<!-- Page Heading -->
 
-<div class="container mt-3">
-    <div>
-        <h2 class="text-center"><a href="/" class="text-dark"> Services</a></h2>
-
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th scope="col" class="col">S.No</th>
-                    <th scope="col" class="col">Name</th>
-                    <td></td>
-                    <th scope="col">Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for i in services %}
-                <tr>
-                    <th scope="row">{{forloop.counter}}</th>
-                    <td class="col">{{i.service_name}}</td>
-                    <td></td>
-                    <td>{{i.service_desc|slice:'0:50'}}...</td>
-                </tr>
-                {% endfor %}
-                <tr>
-                    <td scope="row" class="text-center" colspan="4"><h3 class="text-primary">Total :: {{total_services}} services</h3></td>
-                </tr>
-
-            </tbody>
-        </table>
-    </div>
-
-    <hr>
+<header class="admin-page-heading">
 
     <div>
-        <h2 class="text-center"><a href="/" class="text-dark">All Services Man</a></h2>
 
+        <span class="admin-eyebrow">MANAGEMENT</span>
 
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th scope="col">S.No</th>
-                    <th scope="col" class="col">Username</th>
-                    <th scope="col" class="col">First Name</th>
-                    <th scope="col" class="col">Last Name</th>
-                    <th scope="col" class="col">Email</th>
-                    <th scope="col" class="col">Service</th>
+        <h1>Marketplace overview</h1>
 
-                </tr>
-            </thead>
-            <tbody>
-                {% for i in users %}
-                <tr>
-                    <th scope="row">{{forloop.counter}}</th>
-                    <td class="col">{{i.user.username}}</td>
-                    <td class="col">{{i.user.first_name}}</td>
-                    <td class="col">{{i.user.last_name}}</td>
-                    <td class="col">{{i.user.email}}</td>
-                    <td class="col">{{i.service}}</td>
-                </tr>
-                {% endfor %}
-                <tr>
-                    <td scope="row" class="text-center " colspan="6"><h3 class="text-primary">Total :: {{total_users}} Service Man</h3></td>
-                </tr>
-            </tbody>
-        </table>
+        <p>
+            View and manage services, service providers
+            and customers across GharSewa.
+        </p>
+
     </div>
-<hr>
-    <div>
-        <h2 class="text-center"><a href="/" class="text-dark"> All Customers</a></h2>
+
+    <a href="{% url 'dashboard' %}"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Dashboard
+
+    </a>
+
+</header>
 
 
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th scope="col" class="col">S.No</th>
-                    <th scope="col" class="col">Username</th>
-                    <th scope="col" class="col">First Name</th>
-                    <th scope="col" class="col">Last Name</th>
-                    <th scope="col" class="col">Email</th>
-                    <th scope="col" class="col">Addres</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for i in customers %}
-                <tr>
-                    <th scope="row">{{forloop.counter}}</th>
-                    <td class="col">{{i.user.username}}</td>
-                    <td class="col">{{i.user.first_name}}</td>
-                    <td class="col">{{i.user.last_name}}</td>
-                    <td class="col">{{i.user.email}}</td>
-                    <td class="col">{{i.address}}</td>
-                </tr>
-                {% endfor %}
-                <tr>
-                    <td scope="row" class="text-center " colspan="6"><h3 class="text-primary">Total :: {{total_customers}} Customers</h3></td>
-                </tr>
-                
-            </tbody>
-        </table>
-    </div>
+<!-- Summary Statistics -->
+
+<div class="admin-stats">
+
+    <article class="admin-card admin-stat">
+
+        <i class="bi bi-tools"></i>
+
+        <span>Total Services</span>
+
+        <strong>{{ total_services }}</strong>
+
+        <a href="{% url 'allservices' %}">
+
+            Manage services
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </article>
+
+
+    <article class="admin-card admin-stat">
+
+        <i class="bi bi-person-badge"></i>
+
+        <span>Service Providers</span>
+
+        <strong>{{ total_users }}</strong>
+
+        <a href="{% url 'allusers' %}">
+
+            Manage providers
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </article>
+
+
+    <article class="admin-card admin-stat">
+
+        <i class="bi bi-people"></i>
+
+        <span>Total Customers</span>
+
+        <strong>{{ total_customers }}</strong>
+
+        <a href="{% url 'allcustomers' %}">
+
+            Manage customers
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </article>
+
 </div>
-<hr>
+
+
+<!-- Services Overview -->
+
+<section class="admin-card mt-4" id="services">
+
+    <div class="admin-toolbar">
+
+        <div>
+
+            <h2>
+                <i class="bi bi-tools"></i>
+                Services
+            </h2>
+
+            <p class="text-muted small mb-0">
+                All registered service categories.
+            </p>
+
+        </div>
+
+        <input type="search"
+               class="form-control admin-search"
+               placeholder="Search services..."
+               aria-label="Search services"
+               data-filter>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">#</th>
+
+                    <th scope="col">Service Name</th>
+
+                    <th scope="col">Description</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in services %}
+
+                <tr data-record>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+
+                        <strong>{{ i.service_name }}</strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ i.service_desc|truncatechars:120 }}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="3" class="admin-empty">
+
+                        <i class="bi bi-inbox"></i>
+
+                        No services available.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="admin-empty" data-no-results hidden>
+        No matching services found.
+    </p>
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mt-3">
+
+        <span class="text-muted small">
+
+            Total services: {{ total_services }}
+
+        </span>
+
+        <a href="{% url 'allservices' %}"
+           class="btn btn-outline-primary btn-sm">
+
+            Manage Services
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Service Providers Overview -->
+
+<section class="admin-card mt-4" id="providers">
+
+    <div class="admin-toolbar">
+
+        <div>
+
+            <h2>
+                <i class="bi bi-person-badge"></i>
+                Service providers
+            </h2>
+
+            <p class="text-muted small mb-0">
+
+                Registered professionals and their services.
+
+            </p>
+
+        </div>
+
+        <input type="search"
+               class="form-control admin-search"
+               placeholder="Search providers..."
+               aria-label="Search service providers"
+               data-filter>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">#</th>
+
+                    <th scope="col">Username</th>
+
+                    <th scope="col">Full Name</th>
+
+                    <th scope="col">Email</th>
+
+                    <th scope="col">Service</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in users %}
+
+                <tr data-record>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+
+                        <strong>{{ i.user.username }}</strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ i.user.first_name }}
+                        {{ i.user.last_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ i.user.email|default:"Not provided" }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge rounded-pill
+                                     bg-light text-dark border">
+
+                            {{ i.service }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="admin-empty">
+
+                        <i class="bi bi-inbox"></i>
+
+                        No service providers available.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="admin-empty" data-no-results hidden>
+
+        No matching service providers found.
+
+    </p>
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mt-3">
+
+        <span class="text-muted small">
+
+            Total providers: {{ total_users }}
+
+        </span>
+
+        <a href="{% url 'allusers' %}"
+           class="btn btn-outline-primary btn-sm">
+
+            Manage Providers
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Customers Overview -->
+
+<section class="admin-card mt-4" id="customers">
+
+    <div class="admin-toolbar">
+
+        <div>
+
+            <h2>
+                <i class="bi bi-people"></i>
+                Customers
+            </h2>
+
+            <p class="text-muted small mb-0">
+
+                Registered customer accounts.
+
+            </p>
+
+        </div>
+
+        <input type="search"
+               class="form-control admin-search"
+               placeholder="Search customers..."
+               aria-label="Search customers"
+               data-filter>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">#</th>
+
+                    <th scope="col">Username</th>
+
+                    <th scope="col">Full Name</th>
+
+                    <th scope="col">Email</th>
+
+                    <th scope="col">Address</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in customers %}
+
+                <tr data-record>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+
+                        <strong>{{ i.user.username }}</strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ i.user.first_name }}
+                        {{ i.user.last_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ i.user.email|default:"Not provided" }}
+
+                    </td>
+
+                    <td>
+
+                        {{ i.address|default:"Not provided" }}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="admin-empty">
+
+                        <i class="bi bi-inbox"></i>
+
+                        No customers available.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="admin-empty" data-no-results hidden>
+
+        No matching customers found.
+
+    </p>
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mt-3">
+
+        <span class="text-muted small">
+
+            Total customers: {{ total_customers }}
+
+        </span>
+
+        <a href="{% url 'allcustomers' %}"
+           class="btn btn-outline-primary btn-sm">
+
+            Manage Customers
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock body %}

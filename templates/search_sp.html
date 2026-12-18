@@ -1,81 +1,287 @@
+
 {% extends 'base.html' %}
-{% block title %} Search Page {% endblock %}
+{% load static %}
+
+{% block title %}Find a Professional{% endblock title %}
 
 {% block css %}
-<style>
-    body{
-        background-color: #d4e8ee;
-    }
-    .img{
-        min-height: 60vh;
-
-    }
-    .img::before{
-        content: '';
-        min-height: 75vh;
-        width: 100%;
-        position: absolute;
-        top: 11vh;
-        margin-left: 0;
-        /*abackground: url('/static/img/search.jpg') no-repeat center/cover; */
-    }
-
-    
-    .card{
-        background-color: #b8e0eb;
-        height: 50%;
-        width: 50%;
-        margin-left: 100px;
-        margin: 10.5rem 0;
-    }
-</style>
-{% endblock %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+<link rel="stylesheet" href="{% static 'css/search.css' %}">
+{% endblock css %}
 
 {% block body %}
-<div class="container-fluid img">
-    <div class="container">
-        <div class="card p-2 mx-auto">
-            <h3 class="text-center">Search Service Provider</h3>
-            
-            <form action="" method="POST">
-                {% csrf_token %}
 
-                <div class="form-group m-2">
-                    <label> Select the City: </label>
-                    <select class="form-select" aria-label="Cities", name="city">
-                        <option value="none">Select a City</option>
+<div class="gs-services-page gs-search-page">
 
-                        {% for i in city %}
-                        <option value="{{i.id}}">{{i}}</option>
-                        {% endfor %}
+    <!-- ================= PAGE HEADER ================= -->
 
-                    </select>
-                </div>
+    <section class="gs-page-hero">
+        <div class="container">
 
-                <div class="form-group m-2">
-                    <label> Select the Service: </label>
+            <nav class="gs-breadcrumb" aria-label="Breadcrumb">
 
-                    <select class="form-select" aria-label="Service" name="service">
-                        <option value="none">Select a Service</option>
+                <a href="/">Home</a>
 
-                        {% for i in service %}
-                        <option value="{{i.service_id}}">{{i}}</option>
-                        {% endfor %}
+                <i class="bi bi-chevron-right"></i>
 
-                    </select>
-                </div>
-                <div>
+                <span>Find a Professional</span>
 
-                    <button type="submit" class="btn btn-primary m-3" >Search</button>
-                </div>
+            </nav>
 
-            </form>
+            <span class="gs-page-label">
+                <i class="bi bi-person-search"></i>
+                FIND A PROFESSIONAL
+            </span>
 
+            <h1>
+                The right professional.<br>
+                In your neighborhood.
+            </h1>
+
+            <p>
+                Select your location and the service you need
+                to discover available home service professionals.
+            </p>
 
         </div>
+    </section>
 
 
-    </div>
+    <!-- ================= SEARCH SECTION ================= -->
+
+    <section class="gs-page-section">
+        <div class="container">
+
+            <div class="row g-4 align-items-start">
+
+                <!-- Search Form -->
+
+                <div class="col-lg-8">
+
+                    <div class="gs-search-card">
+
+                        <div class="gs-search-card-header">
+
+                            <div class="gs-search-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Find a service provider</h2>
+
+                                <p>
+                                    Choose your city and preferred service.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <form action="" method="POST">
+
+                            {% csrf_token %}
+
+                            <div class="row g-4">
+
+                                <!-- City Selection -->
+
+                                <div class="col-md-6">
+
+                                    <label for="city"
+                                           class="gs-form-label">
+
+                                        Select Your City
+
+                                    </label>
+
+                                    <div class="gs-search-select">
+
+                                        <i class="bi bi-geo-alt"></i>
+
+                                        <select class="form-select"
+                                                id="city"
+                                                name="city">
+
+                                            <option value="none">
+                                                Select a City
+                                            </option>
+
+                                            {% for i in city %}
+
+                                            <option value="{{ i.id }}">
+                                                {{ i }}
+                                            </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                    </div>
+
+                                    <small class="gs-search-help">
+                                        Choose your service location.
+                                    </small>
+
+                                </div>
+
+
+                                <!-- Service Selection -->
+
+                                <div class="col-md-6">
+
+                                    <label for="service"
+                                           class="gs-form-label">
+
+                                        Select Your Service
+
+                                    </label>
+
+                                    <div class="gs-search-select">
+
+                                        <i class="bi bi-tools"></i>
+
+                                        <select class="form-select"
+                                                id="service"
+                                                name="service">
+
+                                            <option value="none">
+                                                Select a Service
+                                            </option>
+
+                                            {% for i in service %}
+
+                                            <option value="{{ i.service_id }}">
+                                                {{ i }}
+                                            </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                    </div>
+
+                                    <small class="gs-search-help">
+                                        Choose the type of assistance you need.
+                                    </small>
+
+                                </div>
+
+
+                                <!-- Submit Button -->
+
+                                <div class="col-12">
+
+                                    <button type="submit"
+                                            class="gs-action-btn gs-find-btn">
+
+                                        <i class="bi bi-search"></i>
+
+                                        Find Professionals
+
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Search Guidance -->
+
+                <div class="col-lg-4">
+
+                    <aside class="gs-search-guide">
+
+                        <h2>How it works</h2>
+
+                        <div class="gs-guide-step">
+
+                            <div class="gs-guide-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Choose your location</h3>
+
+                                <p>
+                                    Select the city where you need
+                                    home service assistance.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="gs-guide-step">
+
+                            <div class="gs-guide-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Select a service</h3>
+
+                                <p>
+                                    Find the service that matches
+                                    your requirements.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="gs-guide-step">
+
+                            <div class="gs-guide-icon">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Choose a professional</h3>
+
+                                <p>
+                                    Review available providers
+                                    and book your preferred professional.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <a href="/services"
+                           class="gs-action-outline w-100">
+
+                            Browse All Services
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
 </div>
 
-{% endblock %}
+{% endblock body %}
