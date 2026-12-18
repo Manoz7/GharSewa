@@ -1,0 +1,59 @@
+
+# Virtual environments
+ven/
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django migrations
+**/migrations/*
+!**/migrations/__init__.py
+
+# Django local database
+db.sqlite3
+db.sqlite3-journal
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Django logs
+*.log
+
+# User-uploaded media
+media/
+
+# Collected static files
+staticfiles/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python build and distribution
+build/
+dist/
+*.egg-info/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js dependencies (for future UI modernization)
+node_modules/
+npm-debug.log*
