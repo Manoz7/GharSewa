@@ -199,13 +199,13 @@ def main():
         return
 
     password = getpass("Password for new demo customer/provider accounts: ")
-    if len(password) < 12:
-        parser.error("Use a demo password of at least 12 characters.")
+    if len(password) < 8:
+        parser.error("Use a demo password of at least 8 characters.")
     admin_password = None
     if args.admin:
         admin_password = getpass("Separate password for the new demo administrator: ")
-        if len(admin_password) < 12 or admin_password == password:
-            parser.error("Choose a different admin password of at least 12 characters.")
+        if len(admin_password) < 8 or admin_password == password:
+            parser.error("Choose a different admin password of at least 8 characters.")
 
     customers, providers, bookings = seed(args, password, admin_password)
     print("\nSeeding complete.")

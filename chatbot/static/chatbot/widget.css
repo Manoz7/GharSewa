@@ -1,0 +1,120 @@
+#gs-chat {
+    --gs-accent: #15803d;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 1050;
+    font: inherit;
+    color: #17251c
+}
+
+#gs-chat * {
+    box-sizing: border-box
+}
+
+#gs-chat button {
+    cursor: pointer;
+    font: inherit
+}
+
+#gs-toggle,
+#gs-form button {
+    background: var(--gs-accent);
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    padding: .7rem 1rem
+}
+
+#gs-panel {
+    position: absolute;
+    bottom: 3.6rem;
+    right: 0;
+    width: min(360px, calc(100vw - 2rem));
+    background: white;
+    border: 1px solid #d8e2da;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px #0003;
+    overflow: hidden
+}
+
+#gs-panel[hidden] {
+    display: none
+}
+
+#gs-panel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--gs-accent);
+    color: white;
+    padding: 1rem
+}
+
+#gs-log {
+    height: min(260px, 35dvh);
+    overflow: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.gs-msg {
+    padding: 9px 12px;
+    background: #eef4ef;
+    border-radius: 12px;
+    max-width: 90%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap
+}
+
+.gs-user {
+    align-self: flex-end;
+    background: #d8f3df
+}
+
+#gs-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px
+}
+
+#gs-quick button {
+    border: 1px solid #c6d7ca;
+    background: white;
+    color: #174b2a;
+    border-radius: 12px;
+    padding: 5px;
+    font-size: .8rem
+}
+
+#gs-form {
+    display: flex;
+    gap: 6px;
+    padding: 10px
+}
+
+#gs-message {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #aebdb2;
+    border-radius: 8px;
+    padding: 8px;
+    font: inherit
+}
+
+#gs-note {
+    display: block;
+    padding: 0 10px 10px;
+    color: #526157
+}
+
+.gs-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%)
+}
