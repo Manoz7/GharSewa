@@ -1,0 +1,18 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'chatbot/widget.css' %}">
+<div id="gs-chat" data-url="{% url 'chatbot:chat' %}">
+    <button type="button" id="gs-toggle" aria-expanded="false" aria-controls="gs-panel">💬 GharSewa Assistant</button>
+    <section id="gs-panel" hidden aria-label="GharSewa Assistant">
+        <header><strong>GharSewa Assistant</strong><select id="gs-lang" aria-label="Language">
+                <option value="en">English</option>
+                <option value="ne">नेपाली</option>
+            </select></header>
+        <div id="gs-log" role="log" aria-live="polite"></div>
+        <div id="gs-quick"></div>
+        <form id="gs-form">{% csrf_token %}<label for="gs-message" class="gs-sr">Your question</label><input
+                id="gs-message" maxlength="500" required placeholder="Ask a question…"><button
+                type="submit">Send</button></form>
+        <small id="gs-note">AI may make mistakes. Do not share personal or payment details.</small>
+    </section>
+</div>
+<script src="{% static 'chatbot/widget.js' %}" defer></script>
